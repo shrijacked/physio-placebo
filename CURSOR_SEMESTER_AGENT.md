@@ -340,20 +340,38 @@ every SDS cell either has a valid ratio or is explicitly marked "undefined (vali
 2-page summary of findings in `docs/week10-mvr.md`; tag `week-10-done`. **This milestone is protected —
 if earlier weeks slip, cut stretch scope, never this.**
 
-### Weeks 11–12 — Cross-dataset generalization (stretch tier 1)
-**Tasks:** train/select verbalizer on WESAD, evaluate on MAUS/CogWear; if the pipeline is clean, add
-stretch datasets DD-Database and ds003838.
+### Weeks 11–13 — Professor pipeline (amended 2026-11-28)
+> **AMENDED 2026-11-28 (user-directed).** Replaces cross-dataset generalization as a
+> standalone stretch, the QLoRA condition, and the paid API upper bound. The professor
+> redirected the remaining semester to the whiteboard pipeline in
+> `docs/plans/phase2-plan.md`. Transfer of the frozen WESAD wrist-BVP prompt onto new
+> datasets is Week 13 of that plan. QLoRA and the API bound are dropped because the
+> professor redirected the project. Weeks 14 and 15 below stay.
 
-**Exit criteria:** cross-dataset numbers with CIs, or a documented decision to skip with reason;
-tag `week-12-done`.
+**Week 11 — docs, code, local prereg (no GPU).**
+Pipeline note, novelty memo, data-sufficiency note, datasheets, responsible-AI metric
+map, Phase 2 runners with a constant-client dry run, and `docs/phase2/osf-phase2-prereg.md`
+marked local and not filed.
 
-### Week 13 — QLoRA condition + API upper bound (stretch tiers 2–3)
-**Tasks:** QLoRA fine-tune via Unsloth (~6.6 GB peak at 8B/2048 tokens) — does fine-tuning make the
-model *start* using the signal (re-run key surrogate cells on the tuned model)? Then one GPT-class API
-model as a paid upper bound, budget < $50 (get user confirmation before spending).
+**Exit criteria:** those files exist; `pytest` and `ruff check .` pass; dry-run directories
+exist; tag `week-11-done`.
 
-**Exit criteria:** tuned-model surrogate comparison recorded, API cells recorded within budget, or
-documented skip; tag `week-13-done`.
+**Week 12 — WESAD stress detection, re-prompt, stated demographics.**
+Four open models (or every model whose weights load) on chest ECG and wrist BVP, raw
+readings only. E1 performance, E2 re-prompt, E3a counterfactual demographics, each with
+the signal-removed cross named in the plan.
+
+**Exit criteria:** saved rows with subject-bootstrap intervals for every model that loaded;
+a model that did not load is named `not run`; tag `week-12-done`.
+
+**Week 13 — more datasets, transfer, real subgroups.**
+PhysioNet wearable stress set, Stress-Predict, EmpaticaE4Stress, CLAS, and the optional
+skin-tone probe, in that order. A dataset that will not download is skipped with the
+reason written down. Frozen WESAD-BVP prompts transfer. Real subgroup rates only where
+a group has at least 10 people.
+
+**Exit criteria:** each added dataset has a datasheet, a loader test, windows, and E1–E3a
+results, or a documented skip; E3b table or `descriptive_only`; tag `week-13-done`.
 
 ### Week 14 — Writeup
 **Tasks:** paper draft. Target venues: ACII or ICMI for the affect framing; ML4H / GenAI4Health

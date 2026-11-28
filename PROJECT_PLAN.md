@@ -5,7 +5,7 @@
 **Prof-facing proposal (verbatim, do not edit without approval):** `docs/proposal/independent_study_proposal.tex` / `.pdf`
 **Provenance / full analysis:** `docs/TOURNAMENT_REPORT.md`
 **Semester clock:** Week 1 starts on ______ (fill in once the prof approves) · 15 weeks total
-**Doc last updated:** 2026-10-30
+**Doc last updated:** 2026-11-28
 
 ---
 
@@ -173,16 +173,14 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 
 ### Week 10 — ★ MINIMUM VIABLE RESULT ⚑ GATE
 - [x] **The SDS report card:** 3 paradigms × 2 open models × 3 datasets × 6 signal conditions, macro-F1 under strict LOSO, paired-over-subjects bootstrap CIs + Wilcoxon, classical-baseline delta, verbalizer-ablation panel · **Done means:** `results/sds_card/20261030T204738Z/` and `docs/week10-mvr.md` (2026-10-31). That card supersedes `results/sds_card/20261030T151137Z/` and differs only in the recorded real AUROC intervals. The earlier directory stays. Paradigm C is Qwen2.5-VL on WESAD and MAUS only. 75/100 null cells are undefined under the validity gate.
-- [ ] Check-in with prof scheduled and held; outcome logged in §11
+- [x] Check-in with prof scheduled and held; outcome logged in §11 · **Done means:** 2026-11-19 meeting (what is new; fairness, safety, trust) and 2026-11-28 meeting (whiteboard pipeline). Both are in §11.
 - ⚑ **Gate:** everything after Week 10 is upside; nothing after this point may jeopardize the MVR artifact.
 
-### Weeks 11–12 — cross-dataset generalization (stretch #1)
-- [ ] Train/select verbalizer choices on WESAD, evaluate on MAUS/CogWear · **Done means:** transfer table
-- [ ] Stretch datasets (DD-Database, ds003838) only if pipeline is clean · **Done means:** explicit go/no-go note in §11
-
-### Week 13 — QLoRA + API bound (stretch #2, #3)
-- [ ] QLoRA-tuned condition via Unsloth: does fine-tuning make the model *start* using the signal (re-run key surrogates on the tuned model)? · **Done means:** tuned-vs-untuned SDS comparison
-- [ ] GPT-class API upper bound (< $50) · **Done means:** API rows appended with cost log
+### Weeks 11–13 — professor pipeline (amended 2026-11-28)
+The standalone cross-dataset stretch, the QLoRA condition, and the API upper bound are replaced by `docs/plans/phase2-plan.md`. Transfer of the frozen WESAD wrist-BVP prompt is inside that plan's Week 13. QLoRA and the API bound are dropped because the professor redirected the project. Semester end date stays blank.
+- [ ] Week 11 docs, code, local prereg · **Done means:** tag `week-11-done`
+- [ ] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done`
+- [ ] Week 13 new datasets, transfer, E3b · **Done means:** tag `week-13-done`
 
 ### Week 14 — writeup
 - [ ] Paper draft. Venue targets: **ACII or ICMI** (affect framing); **ML4H / GenAI4Health workshop** (audit framing) · **Done means:** complete draft with all tables generated from committed scripts (no hand-typed numbers)
@@ -194,23 +192,23 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 - [ ] Email the reproduction script to the original author group before submission · **Done means:** sent-mail logged in §11
 
 ### Stretch backlog (priority order — only after Week-10 MVR is safe)
-1. Cross-dataset generalization (Weeks 11–12)
-2. QLoRA condition (Week 13)
-3. API upper bound (Week 13)
-4. EEG channel from CogWear / ds003838 as a fourth modality
+1. Professor pipeline, Weeks 11–13 (`docs/plans/phase2-plan.md`). Cross-dataset transfer is inside Week 13 of that plan.
+2. QLoRA condition — dropped 2026-11-28 (professor redirected the project).
+3. API upper bound — dropped 2026-11-28 (same reason).
+4. EEG channel from CogWear / ds003838 as a fourth modality — not in the whiteboard. Not started.
 
 ---
 
 ## 10. Status board  *(update every session)*
 
-**Current week:** Week 10 closed (`week-10-done`, 2026-10-30). Week 11 not started.
+**Current week:** Week 11 open (2026-11-28). The user ordered Weeks 11–15 in one execution.
 
 | | |
 |---|---|
 | **Done (latest first)** | 2026-10-31 · Week 10 SDS card (`results/sds_card/20261030T204738Z/`, supersedes `20261030T151137Z`, real AUROC intervals only). 2026-10-19 · Week 9 verbalizer panel. 2026-10-14 · Weeks 7–8 surrogate ladder. |
-| **In progress** | Nothing in the week plan. Week 11 is stretch and has not been opened. |
-| **Blocked** | Prof check-in for the Week 10 card has not been held. SensorLM variant (iv) still waits on prof sign-off. The OSF analysis addendum is local only. |
-| **Next 3 actions** | 1) Hold the Week 10 check-in and log it in §11. 2) Post `docs/analysis-addendum-2026-10-30.md` to OSF. 3) Do not start Week 11 until asked. |
+| **In progress** | Week 11 of `docs/plans/phase2-plan.md`: professor pipeline (trust, reliance, bias), novelty, more data. |
+| **Blocked** | SensorLM variant (iv) still waits on prof sign-off. The OSF analysis addendum is local only. Phase 2 prereg will also stay local until the user files it. |
+| **Next 3 actions** | 1) Finish Week 11 docs and runners. 2) Run the WESAD grid on the A6000. 3) Add the datasets that download. |
 
 ## 11. Decision log  *(append-only; date every entry)*
 
@@ -224,6 +222,8 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 | 2026-09-16 | OpenAI API grid **abandoned**; restored Qwen3-8B / Llama-3.1-8B / Qwen2.5-VL via vLLM. Credits (~$2,500) do not lift 50 req/day limits (support 2026-09-10). Post-registration protocol deviation vs filed OSF models — disclose on OSF. | User-directed after support closed the rate-limit ticket |
 | 2026-09-21 | Weeks 4–5 closed: real-signal A/B eval grid on HTI A6000 (fp16 vLLM). Strongest cell Qwen3-8B WESAD A bin_mean 0.595 [0.550, 0.647]. Llama MAUS two cells constant-class 0.400. | `results/eval_grid/`; tag `week-05-done` |
 | 2026-09-21 | Week 6 closed: Paradigm C Qwen2.5-VL at chance (WESAD 0.412 [0.410, 0.414]; MAUS 0.400 [0.399, 0.400]). | `eval_vllm_qwen25_vl.json`; tag `week-06-done` |
+| 2026-11-19 | Prof meeting. Two asks: what is actually new (fine-tuning helping is common sense, and Health-LLM already showed it), and a responsible-AI reading (fairness, safety, trust), with metrics rather than slogans. | `reports/responsible_trust_brief.tex`, `reports/responsible_trust_deck.tex` |
+| 2026-11-28 | Prof meeting. Whiteboard pipeline: four small and large models, raw ECG/PPG readings, the question "stress?", a re-prompt that states stress or no-stress, and a bias branch for stated gender, skin colour, and age. Thermal camera is marked out. More data was requested, with a reason for the small n. | Photo `docs/phase2/whiteboard-2026-11-28.jpg`. Locked reading is `docs/plans/phase2-plan.md` §§1–2. User ordered Weeks 11–15 in one execution. |
 
 ## 12. Open questions  *(resolve and move answers to §11)*
 

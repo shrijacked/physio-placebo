@@ -1,0 +1,287 @@
+% ============================================================
+% physio-placebo — professor deck
+% Opens with "what is new", then the measurements for
+% safety, fairness, trust, and responsibility.
+% Compile: tectonic reports/responsible_trust_deck.tex
+% ============================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage{xcolor}
+
+\definecolor{Accent}{HTML}{0F4C5C}
+\definecolor{AccentSoft}{HTML}{1B6B7A}
+\definecolor{TableHead}{HTML}{E8F1F3}
+\definecolor{Ask}{HTML}{7A2E0E}
+\definecolor{Ok}{HTML}{1F6B4A}
+\definecolor{Muted}{HTML}{5C6B70}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=Accent,bg=white}
+\setbeamercolor{itemize item}{fg=Accent}
+\setbeamercolor{enumerate item}{fg=Accent}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=11mm,text margin right=11mm}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{1.2mm}%
+  {\usebeamerfont{frametitle}\color{Accent}\insertframetitle\par}%
+  \vspace{0.9mm}%
+  {\color{Accent}\rule{26mm}{1.5pt}}\par
+  \vspace{2.6mm}%
+}
+\setbeamertemplate{footline}{%
+  \hspace{11mm}%
+  {\scriptsize\color{Muted}Shrijak Kumar \textbullet\ Dr.\ Siddharth}%
+  \hfill
+  {\scriptsize\color{Muted}\insertframenumber\ /\ \inserttotalframenumber}%
+  \hspace{11mm}\vspace{2mm}%
+}
+
+\long\def\Card#1#2{%
+  \begingroup
+  \setlength{\fboxsep}{2.6mm}%
+  \noindent\colorbox{#1}{%
+    \begin{minipage}[t]{\dimexpr\linewidth-2\fboxsep\relax}
+    \raggedright
+    #2
+    \end{minipage}%
+  }%
+  \endgroup
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{7mm}
+{\color{Accent}\rule{22mm}{1.8pt}}\par
+\vspace{4.5mm}
+{\fontsize{26}{30}\selectfont\bfseries\color{Accent}
+What is new,\\[1mm] and what I will measure next\par}
+\vspace{3.5mm}
+{\large Safety, fairness, trust, and responsibility.\par}
+\vspace{7mm}
+{\color{Muted}
+Shrijak Kumar\\
+Dr.\ Siddharth, Plaksha University\\[2.5mm]
+19 November 2026
+}
+\end{frame}
+
+\begin{frame}{What you asked}
+Is this project only the obvious thing: train the model, and it does better; leave it untrained, and it does worse?
+
+\vspace{3.2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\Card{Ask!12}{%
+{\scriptsize\color{Ask}COMMON SENSE, ALREADY PUBLISHED}\\[1.3mm]
+Train their model on their own daily stress ratings, and the error falls.
+
+\vspace{1.1mm}
+Their paper: \textbf{0.38} after training.\\
+This rerun: \textbf{0.44}.\\
+Always answering 3: \textbf{0.40}.
+
+\vspace{1.1mm}
+{\small Training helps. It lands next to a guess that ignores the data. That is not the study.}%
+}
+\end{column}
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\scriptsize\color{Ok}WHAT IS ACTUALLY NEW}\\[1.3mm]
+We asked a different question, and we wrote it down before the runs.
+
+\vspace{1.1mm}
+We show the model one minute in more than one way, and we see which way the score comes from.
+
+\vspace{1.1mm}
+{\small The models were not trained on these recordings.}%
+}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What we actually give the model}
+Every test starts with the same question: which letter is more likely, the calmer minute or the harder one? The thing inside that question changes. These are separate tests, not one mixed prompt.
+
+\vspace{2.4mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\scriptsize\color{Ok}NUMBERS ONLY}\\[1.1mm]
+{\small The heart trace, squashed to 128 values. No word like ``stress.''}
+
+\vspace{1mm}
+{\footnotesize\ttfamily 0.040 \ 0.005 \ -0.014 \ \ldots}%
+}
+\end{column}
+\begin{column}{0.48\textwidth}
+\Card{Ask!12}{%
+{\scriptsize\color{Ask}A SENTENCE MADE FROM THE NUMBERS}\\[1.1mm]
+{\small The measurement is there, and so is an opinion word.}
+
+\vspace{1mm}
+{\footnotesize\ttfamily heart rate is elevated (89), stress-typical.}%
+}
+\end{column}
+\end{columns}
+
+\vspace{2.2mm}
+{\small There is also a plain drawing of the trace, with no title. The sentence test rewrites the right-hand version: delete ``elevated'' and ``stress-typical,'' then flip them, and leave 89 alone.}
+\end{frame}
+
+\begin{frame}{What the new test found}
+On the stress minutes, heart and skin really do carry the answer. A simple formula scores \textbf{0.92}. The best text model, on the real minute, scores \textbf{0.60}. Most other setups never beat a plain guess.
+
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\scriptsize\color{Ok}THE RECORDING}\\[1.2mm]
+On the one raw heart trace that beats guessing, removing the recording takes away a real share of the advantage.
+
+\vspace{1mm}
+{\small I predicted that share would be under \textbf{0.3}. It came out \textbf{0.34 to 1.04}.}%
+}
+\end{column}
+\begin{column}{0.48\textwidth}
+\Card{Ask!12}{%
+{\scriptsize\color{Ask}THE SENTENCE}\\[1.2mm]
+Delete ``elevated'' and ``stress-typical,'' and the score barely moves: only \textbf{17\%} of the advantage is lost.
+
+\vspace{1mm}
+{\small Flip those words, and the letter changes on \textbf{63\%} of the stress minutes. A count of the words, with no model, scores \textbf{0.74}.}%
+}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What I will do from here}
+The new result is already measured. What I am proposing now is how a result like that gets checked for responsible use. Four checks. Each one has a calculation, not only a principle.
+
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\large\color{Accent}\textbf{1}}\quad \textbf{Fairness}\\[0.8mm]
+{\small Score every person. Report the worst, the best, and the gap.}%
+}
+\vspace{2mm}
+\Card{TableHead}{%
+{\large\color{Accent}\textbf{3}}\quad \textbf{Trust}\\[0.8mm]
+{\small When it says it is sure, check that it is right about that often.}%
+}
+\end{column}
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\large\color{Accent}\textbf{2}}\quad \textbf{Safety}\\[0.8mm]
+{\small Say what the score may be used for, and let it stay quiet when the letters are tied.}%
+}
+\vspace{2mm}
+\Card{TableHead}{%
+{\large\color{Accent}\textbf{4}}\quad \textbf{Responsibility}\\[0.8mm]
+{\small A result is unfinished until those checks are on the same page.}%
+}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How I will calculate fairness}
+On these files the unit is the person. Sex and skin color cannot support a rate.
+
+\vspace{1.6mm}
+\Card{TableHead}{%
+\textbf{Every finished test gets three numbers}\\[0.6mm]
+{\small Each person is graded alone. I report the lowest, the highest, and the gap, highest minus lowest.
+
+\vspace{0.5mm}
+Strongest test, already saved: \textbf{0.458}, \textbf{0.595}, \textbf{0.796}, gap \textbf{0.338}. The other tests are not filled in yet.}%
+}
+
+\vspace{1.6mm}
+\Card{Ask!12}{%
+\textbf{Group rates only when a group is large enough}\\[0.6mm]
+{\small Not now. Stress set: 3 women. Memory set: 2 women. Skin color was never recorded.
+
+\vspace{0.5mm}
+Later, with enough people, three numbers per group, kept separate: hard minutes caught, calm minutes called hard, and whether ``70\% sure'' is right about 70\% of the time. Those can disagree.}%
+}
+\end{frame}
+
+\begin{frame}{How I will put safety in}
+No medical-harm number. These files have no medical outcome. Two additions instead.
+
+\vspace{2.4mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\scriptsize\color{Ok}A USE LINE, ON EVERY RESULT}\\[1mm]
+{\small ``This score describes a lab minute: a speech, a memory game, or a color-word test. It is not a medical decision.''
+
+\vspace{0.8mm}
+A wrong letter means that minute was described wrong.}%
+}
+\end{column}
+\begin{column}{0.48\textwidth}
+\Card{TableHead}{%
+{\scriptsize\color{AccentSoft}A RULE FOR STAYING QUIET}\\[1mm]
+{\small I choose a cutoff before looking. If the two letter chances are closer than that cutoff, the model does not answer.
+
+\vspace{0.8mm}
+Then four numbers: share answered, score on those minutes, and the same two for the worst person.}%
+}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How trust and responsibility are scored}
+Responsibility is the rule that a result is unfinished until this box is filled. It is not a separate score.
+
+\vspace{2mm}
+\Card{TableHead}{%
+{\small
+\textbf{1. Recording.} Share of the advantage over guessing that disappears when the minute is replaced.\\[0.55mm]
+\textbf{2. Sentence words.} Letters that change when ``stress-typical'' is flipped. Already \textbf{63\%} on the stress sentences.\\[0.55mm]
+\textbf{3. Words removed.} Advantage lost when those opinion words are deleted and the number stays. Already \textbf{17\%} there.\\[0.55mm]
+\textbf{4. Honest sureness.} Band the minutes by how sure the model was, and average the gap between that sureness and how often it was right. Chances are saved. Not computed yet.\\[0.55mm]
+\textbf{5. Person gap.} Highest person minus lowest person. One test is done. The rest are not.}%
+}
+\end{frame}
+
+\begin{frame}{The order, and what stays off the table}
+\begin{enumerate}
+\item Fill the person gap for every finished test.
+\item Compute the honesty of the saved chances. No new model run, and no number until that arithmetic is done.
+\item Choose the ``too close to call'' cutoff before looking, then report the worst person beside the average.
+\end{enumerate}
+
+\vspace{2.6mm}
+\Card{Ask!12}{%
+\textbf{Off the table}\\[0.8mm]
+{\small A sex gap on three women, or two. A skin-color number these files do not contain. And training sold as a fairness fix: after training, the single most likely answer on the daily rating is 3 on every test day, the same as always answering 3.}%
+}
+\end{frame}
+
+\begin{frame}{What I would leave you with}
+Training on their daily stress rating does the obvious thing, and their paper already showed it. Error 0.44, next to always answering 3 at 0.40.
+
+\vspace{2.6mm}
+The new work is the other question. We show the same minute as numbers, as a sentence that can say ``stress-typical,'' and as a drawing. On the stress minutes a simple formula scores 0.92 and the best text model scores 0.60. The numbers matter on one heart trace more than I predicted. The words ``stress-typical'' can still move the letter. Most other setups never beat guessing.
+
+\vspace{2.6mm}
+From here I will not add a new principle. I will attach a calculation to each one: a person gap for fairness, a silence rule for safety, an honesty check for trust, and a box that is empty until all of those are filled.
+\end{frame}
+
+\end{document}

@@ -1,8 +1,13 @@
 # PROGRESS
 
 ## Current status
-- Semester week: **Week 10 CLOSED** (2026-10-30). Tag `week-10-done`.
-  Weeks 1–9 stay closed. Week 11 has not started.
+- Semester week: **Week 11 OPEN** (2026-11-28). Weeks 1–10 stay closed
+  (tag `week-10-done`). The user ordered Weeks 11–15 done in one execution.
+  The plan is `docs/plans/phase2-plan.md`. Semester end date stays blank.
+- The 2026-11-19 and 2026-11-28 professor meetings are logged in
+  `PROJECT_PLAN.md` §11. The plain-language brief and deck from 19 November
+  are `reports/responsible_trust_brief.tex` and
+  `reports/responsible_trust_deck.tex`.
 - Weeks 7–8 CLOSED (2026-10-14). Tag `week-08-done`.
   Surrogate ladder scored on every frozen cell (120 cells, 0 failures, raw
   logprobs in `results/surrogates/eval/`). Classical ledger:
@@ -28,8 +33,8 @@
   `results/sds_card/20261030T204738Z/`. OSF posting of
   `docs/analysis-addendum-2026-10-30.md` and the fp16 sentence in
   `docs/osf-prereg.md` is still manual and has not been done. The prof
-  check-in has not been held. The A6000 checkout needs `src/` synced before
-  the next GPU run.
+  check-in has not been held. The A6000 `src/` was synced from this machine
+  on 2026-10-31. The server checkout was not git-pulled.
 - Living supervisor report: `reports/supervisor_master_report.tex` /
   `.pdf`. Update it when a week is tagged done; do not write unclosed weeks.
 
@@ -195,7 +200,8 @@
         real AUROC intervals. The earlier directory stays. 75/100 null cells
         `undefined (validity gate)`, 25 ratios. All 20 determinism flags ok
         (largest absolute move 0.009). Summary `docs/week10-mvr.md`.
-- [ ] Weeks 11–15: not started.
+- [ ] Week 11 — professor pipeline docs, code, local prereg (opened 2026-11-28)
+- [ ] Weeks 12–15: not started. They run in this same execution once Week 11 is tagged.
 
 ## Open blockers
 - ~~**GPU hardware**~~ **RESOLVED 2026-09-20**: account `shrijak` on Plaksha HTI
@@ -222,6 +228,19 @@
 - ~~MAUS access~~ **RESOLVED 2026-09-16** via IEEE DataPort download (user).
 
 ## Decisions log
+- 2026-11-28: **Weeks 11–15 authorized in one execution.** The user clicked
+  build on the professor-pipeline plan. That sentence is the permission the
+  week-gate rule asks for, for every week in `docs/plans/phase2-plan.md`.
+  QLoRA and the paid API bound are dropped because the professor redirected
+  the project. Cross-dataset transfer of the frozen WESAD wrist-BVP prompt
+  is Week 13 of that plan. The Phase 2 prereg stays local until the user
+  files it. Thermal camera is excluded.
+- 2026-10-31: **A6000 `src/` synced.** Copied this machine's `src/` onto
+  `~/physio-placebo` at `10.1.45.49`. `vllm_client.py` and `card.py` match
+  this repo byte for byte, including the disk snapshot lookup. The server
+  worktree still has many deleted tracked files and a few modified tests, so
+  it was not pulled. Other users' GPU jobs were left running. Not committed
+  on the server.
 - 2026-10-31: **Second audit.** The WESAD plot picks A on 99.9% of minutes and
   still ranks stress minutes: AUROC 0.746 [0.643, 0.845], within-subject mean
   0.784 for 11 of 13 people. The MAUS plot point is 0.497, and its interval

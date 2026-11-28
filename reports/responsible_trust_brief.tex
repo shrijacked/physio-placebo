@@ -1,0 +1,726 @@
+% ============================================================
+% physio-placebo — plain-language briefing on the responsible-use proposal.
+% Same visual design as reports/supervisor_master_report.tex.
+% Compile: tectonic reports/responsible_trust_brief.tex
+% Numbers are the closed report through 31 October 2026.
+% The per-person table is a reading of that closed file.
+% ============================================================
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{figures/}{reports/figures/}}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.72}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{
+  font=small,
+  labelfont={bf,color=Accent},
+  textfont={color=AccentSoft},
+  skip=4pt,
+}
+
+\definecolor{Accent}{HTML}{0F4C5C}
+\definecolor{AccentSoft}{HTML}{1B6B7A}
+\definecolor{RuleGray}{HTML}{B8C4C8}
+\definecolor{TableHead}{HTML}{E8F1F3}
+\definecolor{Ask}{HTML}{7A2E0E}
+\definecolor{Ok}{HTML}{1F6B4A}
+\definecolor{Muted}{HTML}{5C6B70}
+
+\newcommand{\ReportDate}{19 November 2026}
+\newcommand{\ReportThrough}{Week 10}
+
+\hypersetup{
+  pdftitle={physio-placebo: a plain-language proposal on safety, fairness, and trust},
+  pdfauthor={Shrijak Kumar},
+  pdfsubject={Independent study briefing},
+  linkcolor=Accent,
+  urlcolor=AccentSoft,
+}
+
+\titleformat{\section}
+  {\large\bfseries\color{Accent}}
+  {\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.4em}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{AccentSoft}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyhead[L]{\small\color{AccentSoft} physio-placebo}
+\fancyhead[R]{\small\color{AccentSoft} independent study \textbullet\ briefing}
+\fancyfoot[L]{\small\color{Muted} Shrijak Kumar \textbullet\ Dr.\ Siddharth}
+\fancyfoot[R]{\small\color{Muted} \thepage\ / \pageref{LastPage}}
+\fancyfoot[C]{}
+
+\arrayrulecolor{Accent!55}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\linespread{1.05}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.2em,itemsep=0.15em,topsep=0.25em}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\newcommand{\AskedBox}[1]{%
+  \par\noindent\colorbox{Ask!8}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep}{\small #1}%
+  }\par\vspace{0.55em}%
+}
+
+\begin{document}
+{\large\scshape\color{AccentSoft} Independent study --- \ReportDate\par}
+\vspace{0.35em}
+{\color{Accent}\hrule height 1.15pt}
+\vspace{0.65em}
+{\LARGE\bfseries\color{Accent} physio-placebo\par}
+\vspace{0.2em}
+{\large A proposal for safety, fairness, and trust\par}
+\vspace{0.55em}
+{\color{Accent}\hrule height 1.15pt}
+\vspace{0.7em}
+
+\begin{tabular}{@{}L{3.5cm}L{12.0cm}@{}}
+\textbf{Student} & Shrijak Kumar \\
+\textbf{Advisor} & Dr.\ Siddharth, Plaksha University \\
+\textbf{Date} & \ReportDate \\
+\textbf{Covers} & finished work through \ReportThrough \\
+\textbf{Slides} & \texttt{reports/responsible\_trust\_deck.pdf} \\
+\textbf{Full results} & \texttt{reports/supervisor\_master\_report.pdf} \\
+\textbf{Public plan} & \url{https://osf.io/62r5t} \\
+\end{tabular}
+
+\vspace{0.8em}
+
+This note is for someone reading the project for the first time.
+It answers the question of what is new, and then says exactly how
+safety, fairness, trust, and responsibility would be calculated.
+The numbers come from the finished study.
+No new model was run for this note.
+
+\section{What is new, and what is common sense}
+
+The question was whether this project only shows something obvious.
+Train a model on the task, and it does better.
+Leave it untrained, and it does worse.
+
+That part is obvious, and a published paper already showed it.
+The paper is Health-LLM.
+People rated their stress each day from 1 to 5, and the model saw steps and sleep.
+That is not the lab minutes in the rest of this note.
+Their error after training is 0.38.
+My rerun, with every weight trained, is 0.44.
+Always answering 3, the middle of the scale, is off by 0.40.
+So training helps in the expected direction, and the trained result
+sits next to a guess that ignores the data.
+That comparison shows I can run their experiment.
+It is not the new work.
+
+The new work is a different question, written down before the models were run.
+The model is always given a short question: which letter is more likely?
+What we put inside that question is the experiment, and the three versions are run separately.
+
+One version is the heart numbers only, squashed so the question can hold them.
+A real minute looks like \texttt{0.040 0.005 -0.014 \ldots}.
+There is no word like ``stress'' in that version.
+
+Another version turns the measurements into sentences.
+A real line from that version is
+``heart rate is elevated (89), stress-typical.''
+The number 89 is in the sentence.
+So are the words ``elevated'' and ``stress-typical,''
+which already point at an answer.
+We then rewrite that sentence two ways:
+delete those opinion words and leave the number,
+and flip the opinion words while leaving the number alone.
+
+A third version is a drawing of the trace, with no title and no label.
+
+So we are not choosing between ``only numbers'' and ``only a prompt.''
+The question is always a prompt.
+Sometimes the prompt contains the numbers.
+Sometimes it contains a sentence that already leans toward stress or calm.
+The study is which of those the score is coming from.
+
+On the stress minutes, a simple formula on heart and skin scores 0.92.
+The best text model, on the real minute, scores 0.60.
+Most other setups never beat a plain guess, so there is no success there to explain.
+On the one raw heart trace that does beat guessing,
+removing the recording takes away a real share of the advantage.
+I had predicted that share would be under 0.3.
+It came out between 0.34 and 1.04.
+So ``the model is ignoring the recording'' does not hold on that test.
+On the sentences, flipping the hint-words changes the letter on 63\% of the stress minutes.
+Removing those words costs only 17\% of the advantage.
+Counting the hint-words, with no model, scores 0.74, above the model.
+
+That split is what is new.
+A one-line story in either direction would have been incomplete,
+which is why it was measured instead of assumed.
+
+\section{What the project is}
+
+Some recent papers say a computer that learned from text
+can look at one minute from a watch or a chest strap
+and tell whether a person is stressed or working hard.
+The minute is heart activity, and how sweaty the skin is.
+
+The computer in this study does not write a paragraph.
+It looks at the minute and picks one of two letters.
+One letter means the calmer minute.
+The other means the harder minute.
+We then grade those picks from 0 to 1.
+Higher is better.
+On the stress recordings, a guess that always says ``calm''
+scores about 0.41, because most minutes are calm.
+A perfect score would be 1.
+
+The worry is ordinary.
+The minute is often turned into a sentence before the computer sees it:
+the heart rate is high, the skin looks sweaty, this looks like stress.
+Those words already hint at the answer.
+A good score might mean the computer read the body.
+It might mean it read the hint.
+The project name comes from that.
+A placebo looks like the real treatment.
+Here, the words around the recording can look like evidence.
+
+Three public lab recordings are used.
+None of the text models were trained on them.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}Y@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Recording} & \textbf{What the people were doing} \\
+\midrule
+Stress lab, 15 people &
+A stressful speech, and calm minutes.
+This is the set where the body signal is strong. \\
+\addlinespace
+Memory game, 22 people &
+An easy memory round, and a hard one. \\
+\addlinespace
+Color-word test, 10 people &
+The test, and sitting quietly.
+Eleven people were recorded.
+One was left out before any model ran, because a file was missing. \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+There is a second, separate comparison.
+A published paper asked a model to guess a person's own stress rating
+for the day, from 1 to 5, using steps and sleep.
+That is not these lab minutes.
+I repeated it because the comparison was requested.
+Training their model on their own ratings lowers the error,
+which is what their paper already said.
+Their prompting error is about 0.76.
+Their trained error is 0.38.
+My trained rerun is 0.44.
+Always answering 3, the middle of the scale, is off by 0.40.
+So training helps in the ordinary way, and the result sits next to
+a guess that ignores the data.
+That comparison does not answer the lab-minute question.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_asked.pdf}
+\caption{The requested comparison. Left is no extra training.
+Right is training. Lower is better.
+The dashed line is always answering 3.
+Training brings the error to 0.44, near the paper's 0.38
+and near that dashed line.}
+\end{figure}
+
+\FloatBarrier
+
+\section{What the finished tests showed}
+
+The plan for the lab-minute tests was written down before the models were run.
+Three checks make up the study.
+
+First, do the heart and skin numbers carry the answer at all?
+On the stress recordings, yes.
+A simple formula on those numbers scores 0.92.
+The best text model, shown the real minute, scores 0.60.
+The single strongest setup is 0.595, with a range from 0.550 to 0.647.
+That range comes from redrawing the people, so one long recording
+does not dominate the result.
+
+Second, what happens if the recording is taken away
+and replaced by noise, by another person, by a flat line, or by nothing?
+If the real minute never beat guessing, we print no ratio.
+There is no advantage to explain.
+That is what happened in 75 of 100 such tests.
+On the one raw heart trace that does beat guessing,
+taking the recording away removes a real part of the advantage.
+I had predicted that part would be small, under 0.3.
+It came out between 0.34 and 1.04.
+So the strong claim ``the model is ignoring the recording''
+does not hold on that one test.
+
+Third, what happens to the sentences?
+On the stress recordings, taking the hint-words out
+costs about 17\% of the model's advantage.
+I had predicted it would cost more than half, so that prediction does not hold.
+Flipping the hint-words, saying ``low'' where the sentence said ``high,''
+changes the letter on 63\% of those minutes.
+The range is 52\% to 74\%.
+I had predicted more than 40\%, so that prediction holds.
+Counting the hint-words with no model at all scores 0.74,
+which is higher than the model.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sentence_test.pdf}
+\caption{The same numbers, written three ways.
+Dark bars keep the original hint-words.
+Teal bars remove them.
+Brown bars flip them.
+The dashed line is the score from always picking the common answer.}
+\end{figure}
+
+\FloatBarrier
+
+Put together, the result is a split, and the split is the finding.
+On most setups the text model never beats a plain guess.
+Where a raw heart trace does beat guessing, the recording is doing real work,
+more than I had predicted.
+Where the input is a sentence, the hint-words can still swing the letter,
+and a count of those words beats the model.
+Either one-line story would have been incomplete.
+
+\section{The proposal}
+
+The tests above ask whether the score is about the body.
+Responsible use asks a wider question:
+what would have to be true before someone trusted that score,
+or used it for anything that touches a person.
+
+I am proposing four questions.
+A result is ready to stand on only when each one has an honest answer.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}Y@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Question} & \textbf{What a good answer looks like} \\
+\midrule
+The body &
+We can say how much of the score survives after the recording is removed,
+and after the hint-words are changed.
+This part is already done. \\
+\addlinespace
+Safety &
+We can say what the score is allowed to be used for,
+and the model can stay quiet when the two letters are too close. \\
+\addlinespace
+Fairness &
+We can say whether people get similar results,
+and we refuse a group comparison the recordings cannot support. \\
+\addlinespace
+Trust &
+When the model says it is sure, that sureness matches how often it is right. \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+Health guidelines use longer lists for the same idea.
+A 2025 medical checklist, FUTURE-AI, uses six words:
+fairness, working beyond the original lab, a traceable path from data to number,
+safe use by a person, holding up when the input changes, and an explanation
+a person can check.
+A 2023 US framework, from NIST, adds safety, security, privacy, and accountability,
+and says these goals pull against each other.
+The World Health Organization's 2021 guidance adds a person's control
+over their own care, and inclusion.
+The four questions above are those lists, said in the words of this project.
+
+\section{Safety}
+
+The labels in this study are assigned lab tasks.
+A speech. A memory game. A color-word test.
+A wrong letter means we described that minute wrong.
+It does not mean a missed illness.
+I do not have a number for medical harm, and I will not invent one.
+
+The recordings were already public.
+I did not test whether a minute of heart and skin can identify who the person is.
+That is a real privacy question, and it is unanswered here.
+
+How this gets put into the results, in two steps.
+
+First, every number in a responsible report carries one sentence:
+this score describes a lab minute, a speech or a memory game or a color-word test,
+and it is not a medical decision.
+
+Second, the model is allowed to stay quiet.
+I choose a cutoff before I look at the outcome.
+Each minute has two chances, one for each letter.
+If those two chances are closer together than the cutoff,
+that minute is not answered.
+I then publish four numbers:
+the share of minutes that were answered,
+the score on the minutes that were answered,
+and those same two numbers for the person with the worst score.
+An average can look better just because the unsure people were skipped.
+That is why the worst person is part of the safety result.
+
+\section{Fairness}
+
+Fair, in ordinary language, would mean the result is about as good
+for one person as for another, including people the recordings barely include.
+Researchers have several formal versions of that sentence.
+They do not all agree.
+One version says the model should call the hard class equally often in each group.
+Another says it should catch the hard minutes at the same rate.
+Another says both the catches and the false alarms should match.
+Another says a stated chance, such as 70\%, should mean the same thing
+inside each group.
+When one group really does have more hard minutes than another,
+you usually cannot have honest chances and equal error rates at the same time.
+Making the error rates match can make the chance dishonest.
+
+That conflict is not the first problem here.
+The first problem is the count.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}L{2.2cm}Y@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Recording} & \textbf{People} & \textbf{What was written down} \\
+\midrule
+Stress lab & 15 &
+12 men and 3 women. Average age about 27. Skin color was not recorded. \\
+\addlinespace
+Memory game & 22 &
+20 men and 2 women. Average age about 23. Skin color was not recorded. \\
+\addlinespace
+Color-word test & 10 of 11 &
+Sex, age, and skin color are not in the release used here. \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+A success rate on three women, or on two, is a description of those people.
+I will not bring it as a fairness result.
+Skin color is the fact a wrist light-sensor would have to answer for.
+It was not recorded.
+Published work on wrist heart-rate and skin color is mixed:
+some studies find a drop on darker skin, some find none,
+and the usual six-point skin scale is a weak ruler.
+A hospital study found a large gap by race in fingertip oxygen readings.
+That is a related problem with light and skin, on a different device.
+None of those papers give me a number for these three lab sets.
+
+How fairness is calculated on the files we have is by person.
+
+For every finished test, each person gets their own score.
+I then report three numbers:
+the lowest person, the highest person, and the gap between them.
+The gap is highest minus lowest.
+On the strongest finished test this reading is already possible.
+Thirteen people were graded.
+Two others were held out when the wording was chosen, so they are not in the list.
+The overall score is 0.595.
+The lowest person is 0.458.
+The highest is 0.796.
+The gap is 0.338.
+
+I have not yet repeated that trio for every finished test.
+That is the fairness calculation I will do next.
+It does not need a new model run.
+
+A sex rate, or a skin-color rate, is a different calculation,
+and these recordings cannot support it.
+The stress set has 3 women and 12 men.
+The memory set has 2 women and 20 men.
+Skin color was never written down.
+A rate on three people is a description of three people.
+
+If a later recording has enough people in a group, the extra numbers would be:
+among the hard minutes, the share the model catches, separately for each group;
+among the calm minutes, the share the model wrongly calls hard;
+and whether a stated chance, such as 70\%, is right about 70\% of the time inside each group.
+Those three can disagree.
+Making the error rates match can make the chance dishonest.
+I would report them side by side.
+I would not force them onto one number.
+That calculation is not available here, because the groups are too small
+and skin color is missing.
+
+The person gap on the strongest test is in the table below.
+It is between people, not between men and women.
+
+\begin{center}
+{\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Person} & \textbf{Score} \\
+\midrule
+S11 & 0.796 \\
+S17 & 0.705 \\
+S13 & 0.675 \\
+S5  & 0.633 \\
+S16 & 0.626 \\
+S14 & 0.603 \\
+S10 & 0.585 \\
+S7  & 0.576 \\
+S3  & 0.540 \\
+S9  & 0.522 \\
+S4  & 0.509 \\
+S6  & 0.478 \\
+S15 & 0.458 \\
+\midrule
+Overall, as published & 0.595 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The gap from the lowest person to the highest is 0.338.
+The lowest person, at 0.458, sits close to always saying ``calm,'' which is about 0.41.
+The highest person, at 0.796, does not.
+The overall 0.595 describes the test.
+It describes neither of those two people.
+The same reading can be done for every finished test.
+I have not built that full card yet.
+This is not a sex comparison.
+The files do not join these labels to sex,
+and three women would still not be a test.
+
+\section{Trust}
+
+Trust, here, is not a feeling about the model.
+A high score should be evidence about the recording.
+A stated level of sureness should be honest.
+
+The replacement test and the sentence test are the evidence checks.
+They have been run.
+On drawings of the trace, the letter the model picks
+is no better than the common guess.
+On the stress drawings, the hidden ranking of the minutes is still useful.
+A model can order the minutes and still pick the common letter too often.
+That is why sureness has to be checked on its own.
+
+How trust is calculated from here uses chances that are already saved.
+No new model run.
+
+Sort the minutes into bands by how sure the model was of its letter.
+In each band, compare that sureness with the share of minutes where the letter was right.
+The summary is the average size of that gap, weighted by how many minutes fall in the band.
+A second number is the average squared error of the chance itself.
+If the model says it is about 80\% sure, and it is right about 80\% of the time, the gap is small.
+This arithmetic has not been run.
+This note does not invent the result.
+
+Responsibility is not another score beside these.
+It is the rule that a result is unfinished until one box is filled:
+the recording ratio, the hint-word flip, the hint-word removal,
+the honesty of the chances, the person gap,
+the use line, and the four silence numbers if the model is allowed to stay quiet.
+Lines about the recording and the hint-words are already filled.
+The honesty number, the full person-gap card, and the silence numbers are what I will add.
+
+The written plan is part of trust as well.
+Two of the three predictions I filed do not hold
+in the place where I most expected them to hold.
+The raw heart trace depends on the recording more than I predicted.
+Removing the hint-words costs less than I predicted.
+Flipping the hint-words does what I predicted, for the model called Qwen.
+A trustworthy report keeps those distinctions.
+The main report does.
+
+\section{What I will do, and what I will not claim}
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{4.3cm}Y@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Next step} & \textbf{Why it belongs in the proposal} \\
+\midrule
+Best and worst person, on every finished test &
+The average is already published.
+The spread is the fairness fact these files can support. \\
+\addlinespace
+Are the saved chances honest? &
+Trust needs this, and the chances are already on disk.
+No new model run. No number until the calculation is done. \\
+\addlinespace
+Let the model say ``too close to call'' &
+That is the safety step.
+The cutoff gets chosen before looking.
+The worst person is reported beside the average. \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+
+Three things stay off the table.
+
+I will not report a men-versus-women gap.
+The stress set has three women.
+The memory set has two.
+
+I will not report a skin-color result.
+Skin color is not in the files.
+
+I will not treat extra training as a fairness fix.
+The training run that is finished used a different dataset,
+the daily stress rating.
+After that training, the single most likely answer is 3 on every test day,
+which is the same error as always answering 3, 0.401.
+
+A real group test would need new recordings:
+sex written down, a better measure of skin color than a rough six-point scale,
+and enough people in each group that a difference has a range.
+Fixes come after a gap has actually been measured.
+Applying a fix to three women would produce a number that looks fair
+and refers to three people.
+
+\section{\texorpdfstring{\textcolor{Ask}{What I would say}}{What I would say}}
+
+\AskedBox{%
+The training result is the ordinary one.
+Train the published model on its own daily stress ratings,
+and the error moves to 0.44, near their 0.38,
+and near always answering 3, which is 0.40.
+That shows I can run their experiment.
+It does not tell us whether a text model is reading a minute from the body.\\[0.35em]
+The study is the other question, and the plan was written first.
+On the stress recordings a simple formula scores 0.92
+and the best text model scores 0.60.
+Most other setups never beat guessing.
+On the one raw heart trace that does, the recording accounts for more of the
+advantage than I had predicted.
+On the sentences, flipping the hint-words changes the letter
+on 63\% of the stress minutes,
+and counting those words with no model scores 0.74.\\[0.35em]
+From here I am not adding a new slogan.
+I am attaching a calculation to each concern.
+Fairness, on these files, is the lowest person, the highest person, and the gap.
+On the strongest test that is 0.458, 0.796, and 0.338, around an overall 0.595.
+I will fill that trio for every finished test.
+I will not compute a sex gap or a skin-color gap.
+Safety is a use line on every result, plus a cutoff, chosen first,
+so the model can stay quiet when the two letters are close,
+with the worst person reported beside the average.
+Trust is whether ``I am sure'' matches how often the letter is right,
+from chances already saved.
+Responsibility is the rule that a result is unfinished until that whole box is filled.%
+}
+
+\appendix
+\section{Where the claims come from}
+
+The note can be read without this list.
+It is here so a sentence can be checked.
+The lab numbers and the daily-rating numbers are the finished report
+of 31 October 2026.
+The person-by-person table is read from the saved file for the setup
+whose overall score is already published as 0.595.
+
+{\small
+\begin{longtable}{@{}L{5.6cm}L{9.6cm}@{}}
+\toprule
+\rowcolor{TableHead}
+\textbf{Source} & \textbf{What it supports} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{TableHead}
+\textbf{Source} & \textbf{What it supports} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Lekadir et al., FUTURE-AI, \emph{BMJ}, 2025.
+& The six-word healthcare checklist behind the proposal. \\
+\addlinespace
+NIST, AI Risk Management Framework, 2023.
+& Safety, privacy, accountability, and the point that these goals trade off. \\
+\addlinespace
+World Health Organization, ethics of AI for health, 2021.
+& A person's control over their own care, inclusion, and accountability. \\
+\addlinespace
+Hardt, Price, and Srebro, 2016.
+Chouldechova, 2017.
+Kleinberg, Mullainathan, and Raghavan, 2017.
+Pleiss et al., 2017.
+& The formal fairness checks, and why they cannot all be true at once
+when groups differ. \\
+\addlinespace
+Guo et al., 2017.
+Geifman and El-Yaniv, 2017.
+Jones et al., 2021.
+& Honest confidence, letting a model decline, and why the worst person
+has to stay in that report. \\
+\addlinespace
+Schmidt et al., the stress-lab recording, 2018.
+Beh, Wu, and Wu, the memory-game recording.
+CogWear, PhysioNet.
+& Who is in each recording: 12 men and 3 women; 20 men and 2 women;
+sex and skin color unstated for the color-word set. \\
+\addlinespace
+Koerber et al., 2022. Bent et al., 2020.
+Colvonen et al., 2020. Sjoding et al., 2020.
+& Why skin color is a real question for light-based sensors,
+and why these files still cannot answer it. \\
+\addlinespace
+Jo et al.\ on brain-to-text models.
+Tan et al.\ on text models and number series.
+Kim et al., Health-LLM, 2024.
+& The earlier doubt this study inherited,
+and the daily-rating paper the training comparison repeats. \\
+\end{longtable}}
+
+\vspace{0.9em}
+{\color{Accent}\hrule height 0.6pt}
+\vspace{0.4em}
+{\small\color{AccentSoft}
+Shrijak Kumar \textbullet\ \ReportDate \textbullet\ Dr.\ Siddharth \textbullet\
+Plaksha University\par}
+
+\end{document}

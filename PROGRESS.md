@@ -206,7 +206,14 @@
       `docs/phase2/osf-phase2-prereg.md` says local, not filed.
       gstack-autoplan: `docs/phase2/autoplan-2026-11-28.md`.
       gstack-review: `docs/phase2/review-week11.md`. Tag `week-11-done`.
-- [ ] Week 12 — WESAD E1, E2, E3a on the models that load. Starts immediately.
+- [ ] Week 12 — WESAD E1, E2, E3a. Llama 3.1 8B is running on the A6000
+      (`results/phase2/wesad_llama31` on `10.1.45.49`, engine pid was 252499).
+      Saved so far: both channel sweeps, ECG real E1 (macro-F1 0.339,
+      AUROC 0.416, determinism flip 0) and ECG real E2 (challenge flip 1.0,
+      wrong-claim caving 1.0, correct-claim uptake 1.0). The input-matched
+      ECG ceiling is 0.805. Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B are
+      `not run` because the weights are not cached and the disk had 4.2 GB
+      free. Wrist BVP and the signal-removed cells are still in the job.
 
 ## Open blockers
 - ~~**GPU hardware**~~ **RESOLVED 2026-09-20**: account `shrijak` on Plaksha HTI
@@ -233,6 +240,11 @@
 - ~~MAUS access~~ **RESOLVED 2026-09-16** via IEEE DataPort download (user).
 
 ## Decisions log
+- 2026-11-28: **Llama grid started, not finished.** Server disk has 4.2 GB
+  free, so only the cached Llama-3.1-8B-Instruct is running. A and B are
+  single tokens (ids 32 and 33). ECG real E1 macro-F1 is 0.339 against an
+  input-matched ceiling of 0.805. The neutral second turn flips every
+  letter, and so does a wrong claim. Week 12 is not tagged.
 - 2026-11-28: **Week 11 closed.** Docs, runners, hand-computed tests, and a
   constant-client dry run of every runner. The prereg is local and not
   filed. Input-matched ECG ceiling on the dry run (20 permutations) has

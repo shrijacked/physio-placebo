@@ -1,0 +1,17 @@
+{
+  "n_subjects_windowed": 36,
+  "n_windows": 2266,
+  "n_stress": 238,
+  "n_calm": 2028,
+  "sex_counts": {
+    "f": 16,
+    "m": 19
+  },
+  "age_bins": {
+    "le21": 22,
+    "22to24": 2,
+    "ge25": 7,
+    "missing": 4
+  },
+  "confound": "Subject ids starting with S are protocol version 1 and the sex file marks them male. Ids starting with f are version 2. A sex gap is confounded with protocol version."
+}

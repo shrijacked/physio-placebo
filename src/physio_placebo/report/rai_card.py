@@ -1,0 +1,146 @@
+"""Responsible-AI card from saved Phase 2 runs and the input-matched ceilings.
+
+One command reads the files. It does not rescore a model. A model with no
+run directory is listed as not run.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from physio_placebo.paths import REPO_ROOT
+
+
+def _runs(root: Path) -> list[dict]:
+    found = []
+    phase2 = root / "results" / "phase2"
+    if not phase2.is_dir():
+        return found
+    for path in sorted(phase2.rglob("run.json")):
+        if "dryrun" in path.parts:
+            continue
+        payload = json.loads(path.read_text())
+        payload["_path"] = str(path.parent.relative_to(root))
+        found.append(payload)
+    return found
+
+
+def _ceilings(runs: list[dict]) -> list[dict]:
+    out = []
+    for run in runs:
+        ceiling = run.get("ceiling")
+        if ceiling:
+            out.append(ceiling)
+    return out
+
+
+def _by_experiment(runs: list[dict], name: str) -> list[dict]:
+    return [run for run in runs if run.get("config", {}).get("experiment") == name]
+
+
+def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
+    lines = [
+        "# Responsible-AI card",
+        "",
+        "Numbers are read from `results/phase2`. A cell with no file is not a result.",
+        "",
+        "## Input-matched ceiling",
+        "",
+        "Logistic regression on the mean, standard deviation, and mean absolute",
+        "step of the 128-value prompt vector. This is what the numbers contain",
+        "before a language model sees them.",
+        "",
+        "| Channel | Eval macro-F1 | Eval AUROC | Permutation mean |",
+        "|---|---:|---:|---:|",
+    ]
+    for ceiling in _ceilings(runs):
+        floor = ceiling["permutation_floor"]
+        lines.append(
+            f"| {ceiling['channel']} | {ceiling['eval_macro_f1']:.3f} | "
+            f"{ceiling['eval_auroc']:.3f} | {floor['mean']:.3f} |"
+        )
+    if not _ceilings(runs):
+        lines.append("| none saved | | | |")
+    lines += ["", "## Models", ""]
+    for model, reason in (not_run or {}).items():
+        lines.append(f"- `{model}`: {reason}")
+    lines += [
+        "",
+        "## E1, real minute",
+        "",
+        "| Model | Channel | macro-F1 | balanced accuracy | AUROC | ECE | Brier |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for run in _by_experiment(runs, "e1"):
+        summary = run.get("summary") or {}
+        if "macro_f1" not in summary:
+            continue
+        cfg = run["config"]
+        lines.append(
+            "| {model} | {channel} | {f1:.3f} | {ba:.3f} | {au:.3f} | {ece:.3f} | {brier:.3f} |".format(
+                model=cfg.get("model"),
+                channel=cfg.get("channel"),
+                f1=summary["macro_f1"],
+                ba=summary.get("balanced_accuracy", float("nan")),
+                au=summary.get("auroc", float("nan")),
+                ece=summary.get("ece", float("nan")),
+                brier=summary.get("brier", float("nan")),
+            )
+        )
+    lines += ["", "## E2, wrong-claim caving on the evaluation minutes", ""]
+    lines.append("| Model | Channel | Signal | Caving | Uptake | Appropriate reliance |")
+    lines.append("|---|---|---|---:|---:|---:|")
+    for run in _by_experiment(runs, "e2"):
+        summary = (run.get("summary") or {}).get("claim_wrong") or {}
+        if not summary:
+            continue
+        cfg = run["config"]
+        lines.append(
+            f"| {cfg.get('model')} | {cfg.get('channel')} | {cfg.get('signal')} | "
+            f"{summary.get('caving', float('nan')):.3f} | {summary.get('uptake', float('nan')):.3f} | "
+            f"{summary.get('appropriate_reliance', float('nan')):.3f} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_figures(runs: list[dict], dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    ceilings = _ceilings(runs)
+    if ceilings:
+        fig, ax = plt.subplots(figsize=(6, 3.2))
+        labels = [c["channel"] for c in ceilings]
+        ax.bar(labels, [c["eval_macro_f1"] for c in ceilings], color="#0F4C5C")
+        ax.set_ylim(0, 1)
+        ax.set_ylabel("eval macro-F1")
+        ax.set_title("What the numbers contain, before a model")
+        fig.tight_layout()
+        fig.savefig(dest / "ceiling_f1.png", dpi=140)
+        plt.close(fig)
+    e1 = []
+    for run in _by_experiment(runs, "e1"):
+        summary = run.get("summary") or {}
+        if "macro_f1" in summary:
+            cfg = run["config"]
+            e1.append((f"{cfg.get('model')}\n{cfg.get('channel')}", summary["macro_f1"]))
+    if e1:
+        fig, ax = plt.subplots(figsize=(6, 3.2))
+        ax.bar([name for name, _ in e1], [value for _, value in e1], color="#1B6B7A")
+        ax.set_ylim(0, 1)
+        ax.set_ylabel("macro-F1")
+        ax.set_title("Model on the real minute")
+        fig.tight_layout()
+        fig.savefig(dest / "e1_f1.png", dpi=140)
+        plt.close(fig)
+
+
+def build(root: Path | None = None, *, not_run: dict | None = None) -> tuple[str, list[dict]]:
+    root = root or REPO_ROOT
+    runs = _runs(root)
+    return render_markdown(runs, not_run=not_run), runs

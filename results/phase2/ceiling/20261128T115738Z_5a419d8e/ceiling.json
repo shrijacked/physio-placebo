@@ -1,0 +1,36 @@
+{
+  "dataset": "wesad",
+  "scheme": "bin_mean",
+  "channel": "bvp",
+  "prompt_dev_subjects": [
+    "S2",
+    "S8"
+  ],
+  "eval_subjects": [
+    "S10",
+    "S11",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S9"
+  ],
+  "n_folds": 15,
+  "all_macro_f1": 0.5339445532686883,
+  "all_auroc": 0.5886135804804237,
+  "eval_macro_f1": 0.5260514752040175,
+  "eval_auroc": 0.5686840805415928,
+  "permutation_floor": {
+    "mean": 0.4127744133923567,
+    "p95": 0.41573334490941716,
+    "n": 1000,
+    "seed": 1337
+  },
+  "pipeline": "logreg_l2"
+}

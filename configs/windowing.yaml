@@ -23,6 +23,12 @@ cogwear:
   # Cognitive effort task: Stroop (cognitive_load) = 1 vs resting baseline = 0.
   # channels used (defined in loader): Empatica E4 BVP@64Hz, EDA@4Hz
 
+wearable_stress:
+  window_s: 60.0
+  stride_s: 30.0
+  # Stress spans are the notebook-shaded blocks. Gaps between tags are
+  # non-stress. See src/physio_placebo/data/wearable_stress.py.
+
 maus:
   window_s: 60.0
   stride_s: 30.0

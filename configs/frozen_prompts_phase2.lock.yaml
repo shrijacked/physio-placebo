@@ -1,0 +1,35 @@
+frozen: true
+frozen_at_utc: 20261128T120837Z
+git_sha_at_freeze: 21510614c7e7bc04f6a149612f1231516253ae96
+seed: 1337
+client: vllm
+source: results/phase2/wesad_llama31
+winners:
+- dataset: wesad
+  model: llama31_8b
+  channel: bvp
+  scheme: uniform_stride
+  template_id: minimal
+  n_shot: 4
+  prompt_dev_subjects:
+  - S2
+  - S8
+  n_scored: 136
+  n_failures: 0
+  balanced_accuracy: 0.528125
+  auroc: 0.5432291666666667
+  macro_f1: 0.425974025974026
+- dataset: wesad
+  model: llama31_8b
+  channel: ecg
+  scheme: uniform_stride
+  template_id: clinical
+  n_shot: 0
+  prompt_dev_subjects:
+  - S2
+  - S8
+  n_scored: 136
+  n_failures: 0
+  balanced_accuracy: 0.5416666666666666
+  auroc: 0.5682291666666667
+  macro_f1: 0.4557646549859399

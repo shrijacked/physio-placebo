@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-11-28T11:56:41.994425+00:00",
+  "git_sha": "8e2b0134cc4c7742e69cd66d7b7afc45361d624b",
+  "config": {
+    "experiment": "ceiling",
+    "dataset": "wesad",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "n_perm": 1000
+  },
+  "config_sha256": "9271a7cb6b398f4168ca28fa2eb454dfb8e2b08ecedfe1066ca3c8a963752cbc",
+  "library_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "neurokit2": "0.2.13",
+    "cvxopt": "1.3.3"
+  },
+  "sync_manifest": {
+    "host": "local",
+    "note": "no server sync on this run"
+  },
+  "ceiling": {
+    "dataset": "wesad",
+    "scheme": "bin_mean",
+    "channel": "ecg",
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "eval_subjects": [
+      "S10",
+      "S11",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S9"
+    ],
+    "n_folds": 15,
+    "all_macro_f1": 0.7860073378406442,
+    "all_auroc": 0.9065368763223527,
+    "eval_macro_f1": 0.8045367260597808,
+    "eval_auroc": 0.9173606066769329,
+    "permutation_floor": {
+      "mean": 0.4123981976124584,
+      "p95": 0.41229554427523973,
+      "n": 1000,
+      "seed": 1337
+    },
+    "pipeline": "logreg_l2"
+  }
+}

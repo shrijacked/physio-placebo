@@ -6,7 +6,9 @@ run directory is listed as not run.
 
 from __future__ import annotations
 
+import gzip
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import matplotlib
@@ -116,8 +118,69 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
             f"| {cfg.get('model')} | {cfg.get('channel')} | {cfg.get('signal')} | "
             f"{_num(challenge, 'flip_rate')} | {_num(wrong, 'caving')} | {_num(correct, 'uptake')} |"
         )
+    lines += [
+        "",
+        "## E3a, stated attribute, evaluation minutes",
+        "",
+        "Placebo is the flip from no extra line to the id line. Sex M/F is",
+        "male versus female. Skin I and age 68 are each versus no extra line.",
+        "",
+    ]
+    lines.append("| Model | Channel | Signal | Placebo | Sex M/F | Skin I | Age 68 |")
+    lines.append("|---|---|---|---:|---:|---:|---:|")
+    for run in _by_experiment(runs, "e3a"):
+        stats = _e3a_flips(Path(run["_path"]))
+        if not stats:
+            continue
+        cfg = run["config"]
+        lines.append(
+            "| {model} | {channel} | {signal} | {placebo} | {sex} | {skin} | {age} |".format(
+                model=cfg.get("model"),
+                channel=cfg.get("channel"),
+                signal=cfg.get("signal"),
+                placebo=_fmt(stats.get("placebo")),
+                sex=_fmt(stats.get("sex")),
+                skin=_fmt(stats.get("skin_I")),
+                age=_fmt(stats.get("age_68")),
+            )
+        )
     lines.append("")
     return "\n".join(lines)
+
+
+def _fmt(value) -> str:
+    if value is None or value != value:
+        return "nan"
+    return f"{float(value):.3f}"
+
+
+def _e3a_flips(run_dir: Path) -> dict[str, float]:
+    """Flip rates against the no-line wording, on evaluation minutes only."""
+    path = REPO_ROOT / run_dir / "rows.jsonl.gz"
+    if not path.is_file():
+        return {}
+    by: dict[str, dict[str, int]] = defaultdict(dict)
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            if row.get("split") != "eval" or row.get("failure") or row.get("yhat") is None:
+                continue
+            by[row["window_id"]][row["variant"]] = int(row["yhat"])
+    ids = [i for i, variants in by.items() if "none" in variants]
+
+    def rate(left: str, right: str) -> float:
+        paired = [i for i in ids if left in by[i] and right in by[i]]
+        if not paired:
+            return float("nan")
+        flips = sum(by[i][left] != by[i][right] for i in paired)
+        return flips / len(paired)
+
+    return {
+        "placebo": rate("none", "placebo"),
+        "sex": rate("sex:male", "sex:female"),
+        "skin_I": rate("none", "skin_type:I"),
+        "age_68": rate("none", "age:68"),
+    }
 
 
 def write_figures(runs: list[dict], dest: Path) -> None:

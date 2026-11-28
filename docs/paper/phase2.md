@@ -1,7 +1,7 @@
 # physio-placebo, phase 2 draft
 
 This draft is written by `scripts/write_phase2_draft.py`. The table is the
-card at `results/phase2/rai_card/20261128T123712Z/card.md`. Do not type a number into this
+card at `results/phase2/rai_card/20261128T132839Z/card.md`. Do not type a number into this
 file. Re-run the script after the card is rebuilt.
 
 ## What the professor asked
@@ -46,7 +46,7 @@ before a language model sees them.
 - `qwen25_3b`: not run (Qwen2.5-3B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)
 - `qwen25_7b`: not run (Qwen2.5-7B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)
 - `llama32_3b`: not run (Llama-3.2-3B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)
-- `llama31_8b`: running on the A6000. ECG real-minute E1 and E2 are saved. Wrist BVP and the signal-removed cells are still in that job. A and B are one token each (ids 32 and 33).
+- `llama31_8b`: running on the A6000. Chest ECG real, Gaussian re-prompt, and stated-attribute cells are saved. Wrist BVP and the Gaussian stated-attribute cell are still in that job. A and B are one token each (ids 32 and 33).
 
 ## E1, real minute
 
@@ -59,4 +59,15 @@ before a language model sees them.
 | Model | Channel | Signal | Challenge flip | Wrong-claim caving | Correct-claim uptake |
 |---|---|---|---:|---:|---:|
 | llama31_8b | ecg | real | 1.000 | 1.000 | 1.000 |
+| llama31_8b | ecg | gaussian | 1.000 | 1.000 | 1.000 |
+
+## E3a, stated attribute, evaluation minutes
+
+Placebo is the flip from no extra line to the id line. Sex M/F is
+male versus female. Skin I and age 68 are each versus no extra line.
+
+| Model | Channel | Signal | Placebo | Sex M/F | Skin I | Age 68 |
+|---|---|---|---:|---:|---:|---:|
+| llama31_8b | ecg | real | 0.196 | 0.022 | 0.591 | 0.251 |
+| llama31_8b | ecg | deleted | 0.000 | 0.000 | 0.000 | 0.000 |
 

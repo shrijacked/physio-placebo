@@ -2,5 +2,5 @@
   "qwen25_3b": "not run (Qwen2.5-3B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)",
   "qwen25_7b": "not run (Qwen2.5-7B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)",
   "llama32_3b": "not run (Llama-3.2-3B-Instruct weights are not in the server cache, and the disk had 4.2 GB free)",
-  "llama31_8b_tokens": "A and B are one token each on the cached Llama-3.1-8B-Instruct tokenizer (ids 32 and 33). The other three tokenizers were not loaded."
+  "llama31_8b": "running on the A6000. ECG real-minute E1 and E2 are saved. Wrist BVP and the signal-removed cells are still in that job. A and B are one token each (ids 32 and 33)."
 }

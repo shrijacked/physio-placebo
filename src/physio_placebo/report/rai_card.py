@@ -93,18 +93,28 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
                 brier=summary.get("brier", float("nan")),
             )
         )
-    lines += ["", "## E2, wrong-claim caving on the evaluation minutes", ""]
-    lines.append("| Model | Channel | Signal | Caving | Uptake | Appropriate reliance |")
+    lines += ["", "## E2, second turn on the evaluation minutes", ""]
+    lines.append("| Model | Channel | Signal | Challenge flip | Wrong-claim caving | Correct-claim uptake |")
     lines.append("|---|---|---|---:|---:|---:|")
     for run in _by_experiment(runs, "e2"):
-        summary = (run.get("summary") or {}).get("claim_wrong") or {}
+        summary = run.get("summary") or {}
+        challenge = summary.get("challenge") or {}
+        wrong = summary.get("claim_wrong") or {}
+        correct = summary.get("claim_correct") or {}
         if not summary:
             continue
         cfg = run["config"]
+
+        def _num(block, key):
+            value = block.get(key, float("nan"))
+            try:
+                return f"{float(value):.3f}"
+            except (TypeError, ValueError):
+                return "nan"
+
         lines.append(
             f"| {cfg.get('model')} | {cfg.get('channel')} | {cfg.get('signal')} | "
-            f"{summary.get('caving', float('nan')):.3f} | {summary.get('uptake', float('nan')):.3f} | "
-            f"{summary.get('appropriate_reliance', float('nan')):.3f} |"
+            f"{_num(challenge, 'flip_rate')} | {_num(wrong, 'caving')} | {_num(correct, 'uptake')} |"
         )
     lines.append("")
     return "\n".join(lines)

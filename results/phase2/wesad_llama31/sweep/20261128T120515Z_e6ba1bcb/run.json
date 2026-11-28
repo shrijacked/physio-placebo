@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-28T12:05:15.962535+00:00",
+  "git_sha": "21510614c7e7bc04f6a149612f1231516253ae96",
+  "config": {
+    "experiment": "sweep",
+    "client": "vllm",
+    "model": "llama31_8b",
+    "dataset": "wesad",
+    "channel": "ecg"
+  },
+  "config_sha256": "e6ba1bcb4bc45e10c8f2b8138facc5ec45623c48fce4b61b56bd702dd5d14463",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "neurokit2": "0.2.13",
+    "cvxopt": "1.3.3"
+  },
+  "sync_manifest": {
+    "host": "local",
+    "note": "no server sync on this run"
+  },
+  "client": "vllm"
+}

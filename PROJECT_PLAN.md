@@ -178,7 +178,7 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 
 ### Weeks 11–13 — professor pipeline (amended 2026-11-28)
 The standalone cross-dataset stretch, the QLoRA condition, and the API upper bound are replaced by `docs/plans/phase2-plan.md`. Transfer of the frozen WESAD wrist-BVP prompt is inside that plan's Week 13. QLoRA and the API bound are dropped because the professor redirected the project. Semester end date stays blank.
-- [ ] Week 11 docs, code, local prereg · **Done means:** tag `week-11-done`
+- [x] Week 11 docs, code, local prereg · **Done means:** tag `week-11-done` (2026-11-28)
 - [ ] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done`
 - [ ] Week 13 new datasets, transfer, E3b · **Done means:** tag `week-13-done`
 
@@ -201,12 +201,12 @@ The standalone cross-dataset stretch, the QLoRA condition, and the API upper bou
 
 ## 10. Status board  *(update every session)*
 
-**Current week:** Week 11 open (2026-11-28). The user ordered Weeks 11–15 in one execution.
+**Current week:** Week 11 closed (`week-11-done`, 2026-11-28). Week 12 is the WESAD grid, in the same execution.
 
 | | |
 |---|---|
 | **Done (latest first)** | 2026-10-31 · Week 10 SDS card (`results/sds_card/20261030T204738Z/`, supersedes `20261030T151137Z`, real AUROC intervals only). 2026-10-19 · Week 9 verbalizer panel. 2026-10-14 · Weeks 7–8 surrogate ladder. |
-| **In progress** | Week 11 of `docs/plans/phase2-plan.md`: professor pipeline (trust, reliance, bias), novelty, more data. |
+| **In progress** | Week 12: four models on WESAD ECG and BVP, E1, E2, E3a. |
 | **Blocked** | SensorLM variant (iv) still waits on prof sign-off. The OSF analysis addendum is local only. Phase 2 prereg will also stay local until the user files it. |
 | **Next 3 actions** | 1) Finish Week 11 docs and runners. 2) Run the WESAD grid on the A6000. 3) Add the datasets that download. |
 

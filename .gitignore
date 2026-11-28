@@ -27,6 +27,8 @@ dist/
 # large raw arrays inside results are kept on disk but not in git
 # (metrics, manifests, and JSON results ARE committed)
 results/**/*.npz
+# Constant-client dry runs. Real Phase 2 runs live beside this directory.
+results/phase2/dryrun/
 results/anchor/colab_anchor.zip
 results/anchor/**/*.log
 .claude/

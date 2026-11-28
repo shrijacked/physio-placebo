@@ -1,0 +1,198 @@
+{
+  "wesad": {
+    "dataset": "wesad",
+    "n_people_in_readmes": 15,
+    "gender_counts": {
+      "male": 12,
+      "female": 3
+    },
+    "age_min": 24,
+    "age_max": 35,
+    "age_mean": 27.466666666666665,
+    "skin_colour_recorded": false,
+    "people": [
+      {
+        "subject": "S10",
+        "age": 28,
+        "gender": "male",
+        "source": "WESAD/S10/S10_readme.txt"
+      },
+      {
+        "subject": "S11",
+        "age": 26,
+        "gender": "female",
+        "source": "WESAD/S11/S11_readme.txt"
+      },
+      {
+        "subject": "S13",
+        "age": 28,
+        "gender": "male",
+        "source": "WESAD/S13/S13_readme.txt"
+      },
+      {
+        "subject": "S14",
+        "age": 27,
+        "gender": "male",
+        "source": "WESAD/S14/S14_readme.txt"
+      },
+      {
+        "subject": "S15",
+        "age": 28,
+        "gender": "male",
+        "source": "WESAD/S15/S15_readme.txt"
+      },
+      {
+        "subject": "S16",
+        "age": 24,
+        "gender": "male",
+        "source": "WESAD/S16/S16_readme.txt"
+      },
+      {
+        "subject": "S17",
+        "age": 29,
+        "gender": "female",
+        "source": "WESAD/S17/S17_readme.txt"
+      },
+      {
+        "subject": "S2",
+        "age": 27,
+        "gender": "male",
+        "source": "WESAD/S2/S2_readme.txt"
+      },
+      {
+        "subject": "S3",
+        "age": 27,
+        "gender": "male",
+        "source": "WESAD/S3/S3_readme.txt"
+      },
+      {
+        "subject": "S4",
+        "age": 25,
+        "gender": "male",
+        "source": "WESAD/S4/S4_readme.txt"
+      },
+      {
+        "subject": "S5",
+        "age": 35,
+        "gender": "male",
+        "source": "WESAD/S5/S5_readme.txt"
+      },
+      {
+        "subject": "S6",
+        "age": 27,
+        "gender": "male",
+        "source": "WESAD/S6/S6_readme.txt"
+      },
+      {
+        "subject": "S7",
+        "age": 28,
+        "gender": "male",
+        "source": "WESAD/S7/S7_readme.txt"
+      },
+      {
+        "subject": "S8",
+        "age": 27,
+        "gender": "female",
+        "source": "WESAD/S8/S8_readme.txt"
+      },
+      {
+        "subject": "S9",
+        "age": 26,
+        "gender": "male",
+        "source": "WESAD/S9/S9_readme.txt"
+      }
+    ],
+    "windows": {
+      "n_subjects_windowed": 15,
+      "n_windows": 1042,
+      "n_positive": 311,
+      "n_negative": 731,
+      "subjects": [
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ]
+    }
+  },
+  "maus": {
+    "dataset": "maus",
+    "per_person_demographics_in_release": false,
+    "documentation_pdf": "data/raw/maus/MAUS/MAUS_Documentation.pdf",
+    "documentation_says_two_females": true,
+    "documentation_age_line": "The average age among the participants was 23 years with a 1.",
+    "skin_colour_recorded": false,
+    "pdf_text_extracted": true,
+    "windows": {
+      "n_subjects_windowed": 22,
+      "n_windows": 1086,
+      "n_positive": 724,
+      "n_negative": 362,
+      "subjects": [
+        "002",
+        "003",
+        "004",
+        "005",
+        "006",
+        "008",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "016",
+        "017",
+        "018",
+        "019",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025"
+      ]
+    }
+  },
+  "cogwear": {
+    "dataset": "cogwear",
+    "sex_recorded": false,
+    "age_recorded": false,
+    "skin_colour_recorded": false,
+    "windows": {
+      "n_subjects_windowed": 10,
+      "n_windows": 114,
+      "n_positive": 75,
+      "n_negative": 39,
+      "subjects": [
+        "0",
+        "1",
+        "10",
+        "2",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "note": "The PhysioNet pilot release used here has no sex, age, or skin-colour file."
+  },
+  "processed_dirs_present": {
+    "wesad": true,
+    "maus": true,
+    "cogwear": true
+  }
+}

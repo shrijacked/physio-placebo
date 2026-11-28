@@ -9,6 +9,8 @@ from typing import NamedTuple, Protocol
 class ScoreRequest(NamedTuple):
     prompt: str
     images: tuple[bytes, ...] = ()
+    # (role, content) pairs for a multi-turn prompt. Empty means use ``prompt``.
+    messages: tuple[tuple[str, str], ...] = ()
 
 
 class LogprobClient(Protocol):

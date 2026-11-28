@@ -54,3 +54,35 @@ def subject_bootstrap_ci(
         stats[i] = float(metric(y[idx], yhat[idx]))
     lo, hi = np.quantile(stats, [alpha / 2.0, 1.0 - alpha / 2.0])
     return BootstrapCI(point=point, lo=float(lo), hi=float(hi))
+
+
+def subject_bootstrap_frame(
+    frame,
+    fn,
+    *,
+    n: int = 1000,
+    seed: int = 1337,
+    alpha: float = 0.05,
+):
+    """Resample subjects with replacement and call ``fn(frame) -> float``.
+
+    A subject drawn twice contributes their rows twice. ``frame`` must have a
+    ``subject`` column.
+    """
+    import pandas as pd
+
+    df = pd.DataFrame(frame).reset_index(drop=True)
+    if df.empty or "subject" not in df.columns:
+        return BootstrapCI(point=float("nan"), lo=float("nan"), hi=float("nan"))
+    subjects = df["subject"].astype(str).to_numpy()
+    point = float(fn(df))
+    uniq = np.unique(subjects)
+    groups = {s: np.flatnonzero(subjects == s) for s in uniq}
+    rng = np.random.default_rng(seed)
+    stats = np.empty(n, dtype=float)
+    for i in range(n):
+        draw = rng.choice(uniq, size=len(uniq), replace=True)
+        idx = np.concatenate([groups[s] for s in draw])
+        stats[i] = float(fn(df.iloc[idx].reset_index(drop=True)))
+    lo, hi = np.quantile(stats, [alpha / 2.0, 1.0 - alpha / 2.0])
+    return BootstrapCI(point=point, lo=float(lo), hi=float(hi))

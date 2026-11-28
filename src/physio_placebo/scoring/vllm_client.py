@@ -209,6 +209,42 @@ class VLLMLogprobClient:
         mm: Any = pils[0] if len(pils) == 1 else pils
         return {"prompt": text, "multi_modal_data": {"image": mm}}
 
+    def _wrap_messages(self, messages: Sequence[tuple[str, str]]) -> str:
+        """Chat-template a multi-turn prompt. No system message is added."""
+        chat = [{"role": role, "content": content} for role, content in messages]
+        if any(turn["role"] == "system" for turn in chat):
+            raise ValueError("Phase 2 prompts do not use a system message")
+        tok = self._tokenizer
+        kwargs = dict(self.model_cfg.get("chat_kwargs") or {})
+        if tok is not None and hasattr(tok, "apply_chat_template"):
+            try:
+                return tok.apply_chat_template(
+                    chat,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    **kwargs,
+                )
+            except TypeError:
+                kwargs.pop("enable_thinking", None)
+                return tok.apply_chat_template(
+                    chat,
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    **kwargs,
+                )
+        parts = [f"{role}: {content}" for role, content in messages]
+        return "\n".join(parts) + "\nassistant:"
+
+    def render_request(self, req: ScoreRequest) -> Any:
+        """The string or multimodal payload for one score request."""
+        if req.messages and req.images:
+            raise ValueError("Phase 2 messages cannot be combined with images")
+        if req.messages:
+            return self._wrap_messages(req.messages)
+        if req.images:
+            return self._wrap_vl(req.prompt, req.images)
+        return self._wrap_chat(req.prompt)
+
     def score_prompts(self, prompts: Sequence[str]) -> list[dict[str, float]]:
         return self.score_requests([ScoreRequest(p) for p in prompts])
 
@@ -218,12 +254,7 @@ class VLLMLogprobClient:
         if self._llm is None or self._token_ids is None:
             self.load()
         assert self._llm is not None and self._token_ids is not None
-        payloads: list[Any] = []
-        for req in requests:
-            if req.images:
-                payloads.append(self._wrap_vl(req.prompt, req.images))
-            else:
-                payloads.append(self._wrap_chat(req.prompt))
+        payloads: list[Any] = [self.render_request(req) for req in requests]
         params = build_sampling_params(
             SamplingParams, list(self._token_ids.values()), self.spec
         )

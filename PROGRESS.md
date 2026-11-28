@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Current status
-- Semester week: **Week 11 OPEN** (2026-11-28). Weeks 1–10 stay closed
-  (tag `week-10-done`). The user ordered Weeks 11–15 done in one execution.
+- Semester week: **Week 11 CLOSED** (2026-11-28). Tag `week-11-done`.
+  Weeks 1–10 stay closed. Week 12 starts in the same execution.
   The plan is `docs/plans/phase2-plan.md`. Semester end date stays blank.
 - The 2026-11-19 and 2026-11-28 professor meetings are logged in
   `PROJECT_PLAN.md` §11. The plain-language brief and deck from 19 November
@@ -200,8 +200,13 @@
         real AUROC intervals. The earlier directory stays. 75/100 null cells
         `undefined (validity gate)`, 25 ratios. All 20 determinism flags ok
         (largest absolute move 0.009). Summary `docs/week10-mvr.md`.
-- [ ] Week 11 — professor pipeline docs, code, local prereg (opened 2026-11-28)
-- [ ] Weeks 12–15: not started. They run in this same execution once Week 11 is tagged.
+- [x] Week 11 — professor pipeline docs, code, local prereg (2026-11-28)
+      pytest and ruff green. Constant-client dry runs under
+      `results/phase2/dryrun/` (gitignored). Prereg
+      `docs/phase2/osf-phase2-prereg.md` says local, not filed.
+      gstack-autoplan: `docs/phase2/autoplan-2026-11-28.md`.
+      gstack-review: `docs/phase2/review-week11.md`. Tag `week-11-done`.
+- [ ] Week 12 — WESAD E1, E2, E3a on the models that load. Starts immediately.
 
 ## Open blockers
 - ~~**GPU hardware**~~ **RESOLVED 2026-09-20**: account `shrijak` on Plaksha HTI
@@ -228,6 +233,11 @@
 - ~~MAUS access~~ **RESOLVED 2026-09-16** via IEEE DataPort download (user).
 
 ## Decisions log
+- 2026-11-28: **Week 11 closed.** Docs, runners, hand-computed tests, and a
+  constant-client dry run of every runner. The prereg is local and not
+  filed. Input-matched ECG ceiling on the dry run (20 permutations) has
+  eval macro-F1 0.805, next to the October audit's 0.805. Tag `week-11-done`.
+  Week 12 starts in the same execution.
 - 2026-11-28: **Weeks 11–15 authorized in one execution.** The user clicked
   build on the professor-pipeline plan. That sentence is the permission the
   week-gate rule asks for, for every week in `docs/plans/phase2-plan.md`.

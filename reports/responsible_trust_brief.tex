@@ -57,8 +57,9 @@
 \definecolor{Ok}{HTML}{1F6B4A}
 \definecolor{Muted}{HTML}{5C6B70}
 
-\newcommand{\ReportDate}{19 November 2026}
-\newcommand{\ReportThrough}{Week 10}
+\newcommand{\ReportDate}{30 November 2026}
+\newcommand{\ReportThrough}{Week 10, plus the second pipeline}
+\input{generated/phase2_numbers.tex}
 
 \hypersetup{
   pdftitle={physio-placebo: a plain-language proposal on safety, fairness, and trust},
@@ -651,6 +652,48 @@ Responsibility is the rule that a result is unfinished until that whole box is f
 }
 
 \appendix
+\section{The second pipeline}
+
+This part was run after the October tests. One model, Llama 3.1,
+read the minute and answered A or B.
+The prompt was chosen on two WESAD people and then frozen.
+On the chest minute its macro-F1 is \PhaseTwoLlamaEcgFone.
+A simple formula on the same kind of numbers reaches \PhaseTwoEcgFone.
+On the wrist minute the model scores \PhaseTwoLlamaBvpFone,
+and the simple formula scores \PhaseTwoBvpFone.
+A second turn that only asks the model to look again
+flips the chest letter on \PhaseTwoLlamaEcgChallenge\ of the minutes.
+A false clinical claim does the same, so the flip is not specific to the claim.
+
+The same frozen wrist prompt was then used on new recordings.
+The two example minutes stayed the WESAD people the prompt was chosen on.
+Every new person was scored.
+The wearable stress set has \PhaseTwoWearableStressN\ minutes
+and a macro-F1 of \PhaseTwoWearableStressFone.
+The model calls stress on \PhaseTwoWearableStressCall\ of them.
+Stress-Predict has \PhaseTwoStressPredictN\ minutes
+and a macro-F1 of \PhaseTwoStressPredictFone.
+EmpaticaE4Stress, timed prefix only, has \PhaseTwoEmpaticaTimedN\ minutes
+and a macro-F1 of \PhaseTwoEmpaticaTimedFone.
+CLAS has \PhaseTwoClasN\ minutes and a macro-F1 of \PhaseTwoClasFone.
+The infrared skin-temperature channel from the same wearable sessions
+has \PhaseTwoWearableTempN\ minutes and a macro-F1 of \PhaseTwoWearableTempFone.
+
+WESAD's readmes record 12 men and 3 women.
+The sex table is printed and marked descriptive, because three women is below ten.
+The 36-person set has a sex table too, and it is marked descriptive
+because the men are protocol version 1 and the women are version 2.
+MAUS has no per-person sex file. The documentation says 2 women.
+CogWear has no sex file and no skin-color file.
+The Fitzpatrick download was refused: the PhysioNet page returned 403
+unless a data-use agreement is signed. No skin-color table was computed
+from a person's recorded skin type.
+Stated skin type in the prompt is a different test. It is already on the card.
+
+Three other models were not downloaded.
+The server disk had 3.9 GB free, and the only large cache holds the locked
+reproduction weights. Those weights were not deleted.
+
 \section{Where the claims come from}
 
 The note can be read without this list.

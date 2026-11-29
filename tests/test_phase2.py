@@ -265,6 +265,46 @@ def test_wesad_windows_match_the_locked_matrix_and_the_dev_split():
     assert window_key("S10", "baseline", 92.857142857) == "S10:baseline:92.9"
 
 
+def test_transfer_exemplars_are_wesad_readings_only():
+    from physio_placebo.prompts.phase2 import exemplars_for
+
+    pool = pd.DataFrame(
+        {
+            "subject": ["S2", "S2", "S8", "S8"],
+            "window_id": ["a", "b", "c", "d"],
+            "y": [0, 1, 0, 1],
+            "reading": ["WESAD_S2_A", "WESAD_S2_B", "WESAD_S8_A", "WESAD_S8_B"],
+        }
+    )
+    target = pd.DataFrame(
+        {
+            "subject": ["f01"],
+            "window_id": ["f01:gap:0.0"],
+            "y": [0],
+            "reading": ["WEARABLE_QUERY"],
+        }
+    )
+    rows = score_turn1(
+        ConstantClient(),
+        target,
+        dataset="wearable_stress",
+        template_id="minimal",
+        n_shot=4,
+        exemplar_pool=pool,
+        seed=1337,
+        line="",
+        variant="turn1",
+        split="eval",
+    )
+    exemplars = exemplars_for(pool.assign(body=pool["reading"]), 4, 1337)
+    prompt = turn1_prompt("wearable_stress", "WEARABLE_QUERY", "minimal", exemplars)
+    assert rows[0]["prompt_sha256"] == prompt_sha256(prompt)
+    assert "WEARABLE_QUERY" in prompt
+    assert all(item["body"].startswith("WESAD_") for item in exemplars)
+    examples = prompt.split("WEARABLE_QUERY")[0]
+    assert "f01" not in examples
+
+
 def test_constant_sweep_cannot_write_the_official_lock(tmp_path):
     with pytest.raises(ValueError, match="vllm"):
         official_lock_allowed("constant", tmp_path / "frozen_prompts_phase2.lock.yaml")

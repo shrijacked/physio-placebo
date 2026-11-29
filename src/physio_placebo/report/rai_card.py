@@ -173,8 +173,73 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
                 age=_fmt(stats.get("age_68")),
             )
         )
+    lines += [
+        "",
+        "## Transfer, frozen WESAD wrist prompt",
+        "",
+        "Exemplars stay on WESAD S2 and S8. Every person in the new set is evaluation.",
+        "",
+        "| Dataset | Channel | n | macro-F1 | balanced accuracy | AUROC | Stress calls |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for run in _by_experiment(runs, "transfer"):
+        summary = run.get("summary") or {}
+        if "macro_f1" not in summary:
+            continue
+        cfg = run["config"]
+        lines.append(
+            "| {dataset} | {channel} | {n} | {f1:.3f} | {ba:.3f} | {au:.3f} | {call:.3f} |".format(
+                dataset=cfg.get("dataset"),
+                channel=cfg.get("channel"),
+                n=summary.get("n", ""),
+                f1=summary["macro_f1"],
+                ba=summary.get("balanced_accuracy", float("nan")),
+                au=summary.get("auroc", float("nan")),
+                call=summary.get("stress_call_rate", float("nan")),
+            )
+        )
+    lines += ["", "## Recorded sex and skin color", ""]
+    lines.extend(_fairness_lines())
     lines.append("")
     return "\n".join(lines)
+
+
+def _group_counts(table: dict) -> str:
+    groups = table.get("groups") or {}
+    parts = []
+    for name, block in groups.items():
+        ba = block.get("balanced_accuracy")
+        rate = f", balanced accuracy {ba:.3f}" if isinstance(ba, float) else ""
+        parts.append(f"{name} {block.get('n_subjects')} people{rate}")
+    return "; ".join(parts)
+
+
+def _fairness_lines() -> list[str]:
+    path = REPO_ROOT / "docs" / "phase2" / "generated" / "fairness_tables.json"
+    if not path.is_file():
+        return ["No fairness table file yet."]
+    payload = json.loads(path.read_text())
+    lines = []
+    for channel, table in (payload.get("wesad_sex") or {}).items():
+        lines.append(
+            f"- WESAD {channel}: {_group_counts(table)}. "
+            f"descriptive_only={table.get('descriptive_only')}. {table.get('note', '')}"
+        )
+    wearable = payload.get("wearable") or {}
+    for kind in ("sex", "age"):
+        table = wearable.get(kind)
+        if not table:
+            continue
+        lines.append(
+            f"- Wearable {kind}: {_group_counts(table)}. descriptive_only={table.get('descriptive_only')}."
+        )
+        if table.get("confound"):
+            lines.append(f"  {table['confound']}")
+    for key in ("maus", "cogwear", "step"):
+        block = payload.get(key)
+        if isinstance(block, dict) and block.get("note"):
+            lines.append(f"- {key}: {block['note']}")
+    return lines or ["No group table was written."]
 
 
 def _fmt(value) -> str:

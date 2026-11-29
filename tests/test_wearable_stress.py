@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from physio_placebo.data.wearable_stress import segments_from_tags, version_for
+from physio_placebo.data.wearable_stress import segments_from_tags, shift_segments, version_for
 
 
 def test_version_follows_the_subject_id():
@@ -23,6 +23,14 @@ def test_v1_stress_spans_match_the_notebook():
         ("subtract", 1100.0, 1200.0, 1),
     ]
     assert any(s.label == 0 and s.name == "gap_0" for s in segments)
+
+
+def test_a_temperature_clock_that_starts_later_clips_the_first_span():
+    spans = segments_from_tags([float(i * 100) for i in range(14)], "v1")
+    shifted = shift_segments(spans, -50)
+    assert shifted[0].start_s == 0.0
+    assert shifted[0].end_s == 50.0
+    assert shifted[0].label == 0
 
 
 def test_v2_has_no_stroop_span():

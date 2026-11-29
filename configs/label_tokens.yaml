@@ -16,3 +16,18 @@ datasets:
   cogwear:
     A: baseline
     B: stroop
+  wearable_stress:
+    A: non-stress
+    B: stress
+  stress_predict:
+    A: non-stress
+    B: stress
+  empatica_e4stress:
+    A: non-stress
+    B: stress
+  clas:
+    A: non-stress
+    B: stress
+  wearable_temp:
+    A: non-stress
+    B: stress

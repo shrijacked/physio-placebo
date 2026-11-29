@@ -1,0 +1,196 @@
+{
+  "wesad_sex": {
+    "ecg": {
+      "group_col": "sex",
+      "min_subjects": 10,
+      "descriptive_only": true,
+      "small_groups": [
+        "female"
+      ],
+      "confound": "WESAD readmes have 3 women. The table is descriptive_only.",
+      "groups": {
+        "female": {
+          "n_rows": 211,
+          "n_subjects": 3,
+          "tpr": 0.7692307692307693,
+          "fpr": 0.8424657534246576,
+          "ppv": 0.28901734104046245,
+          "stress_call_rate": 0.8199052132701422,
+          "balanced_accuracy": 0.46338250790305585,
+          "ece": 0.20552795254539757
+        },
+        "male": {
+          "n_rows": 831,
+          "n_subjects": 12,
+          "tpr": 0.7357723577235772,
+          "fpr": 0.7931623931623931,
+          "ppv": 0.2806201550387597,
+          "stress_call_rate": 0.776173285198556,
+          "balanced_accuracy": 0.47130498228059203,
+          "ece": 0.18420637769018547
+        }
+      },
+      "equal_opportunity_difference": 0.03345841150719209,
+      "equalized_odds_difference": 0.04930336026226445,
+      "demographic_parity_difference": 0.04373192807158621,
+      "calibration_gap": 0.021321574855212105,
+      "channel": "ecg",
+      "readme_counts": {
+        "male": 12,
+        "female": 3
+      },
+      "note": "Joined to S*_readme.txt. S8 is one of the three women and is a prompt-dev subject. The table uses every scored minute, including prompt-dev."
+    },
+    "bvp": {
+      "group_col": "sex",
+      "min_subjects": 10,
+      "descriptive_only": true,
+      "small_groups": [
+        "female"
+      ],
+      "confound": "WESAD readmes have 3 women. The table is descriptive_only.",
+      "groups": {
+        "female": {
+          "n_rows": 211,
+          "n_subjects": 3,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "ppv": 0.3080568720379147,
+          "stress_call_rate": 1.0,
+          "balanced_accuracy": 0.5,
+          "ece": 0.33894823440324806
+        },
+        "male": {
+          "n_rows": 831,
+          "n_subjects": 12,
+          "tpr": 0.9634146341463414,
+          "fpr": 0.9538461538461539,
+          "ppv": 0.2981132075471698,
+          "stress_call_rate": 0.9566787003610109,
+          "balanced_accuracy": 0.5047842401500938,
+          "ece": 0.31443643002282556
+        }
+      },
+      "equal_opportunity_difference": 0.03658536585365857,
+      "equalized_odds_difference": 0.0461538461538461,
+      "demographic_parity_difference": 0.04332129963898912,
+      "calibration_gap": 0.024511804380422497,
+      "channel": "bvp",
+      "readme_counts": {
+        "male": 12,
+        "female": 3
+      },
+      "note": "Joined to S*_readme.txt. S8 is one of the three women and is a prompt-dev subject. The table uses every scored minute, including prompt-dev."
+    }
+  },
+  "wearable": {
+    "sex": {
+      "group_col": "sex",
+      "min_subjects": 10,
+      "descriptive_only": true,
+      "small_groups": [],
+      "confound": "Subject ids starting with S are protocol version 1 and are the men. Ids starting with f are version 2. A sex gap is confounded with protocol version.",
+      "groups": {
+        "f": {
+          "n_rows": 1503,
+          "n_subjects": 16,
+          "tpr": 1.0,
+          "fpr": 0.9992743105950653,
+          "ppv": 0.08322237017310254,
+          "stress_call_rate": 0.9993346640053227,
+          "balanced_accuracy": 0.5003628447024674,
+          "ece": 0.5587108179065675
+        },
+        "m": {
+          "n_rows": 709,
+          "n_subjects": 19,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "ppv": 0.14950634696755993,
+          "stress_call_rate": 1.0,
+          "balanced_accuracy": 0.5,
+          "ece": 0.49050891312038786
+        }
+      },
+      "equal_opportunity_difference": 0.0,
+      "equalized_odds_difference": 0.0007256894049346707,
+      "demographic_parity_difference": 0.0006653359946773296,
+      "calibration_gap": 0.06820190478617966
+    },
+    "age": {
+      "group_col": "age_bin",
+      "min_subjects": 10,
+      "descriptive_only": true,
+      "small_groups": [
+        "22to24",
+        "ge25",
+        "missing"
+      ],
+      "confound": null,
+      "groups": {
+        "22to24": {
+          "n_rows": 113,
+          "n_subjects": 2,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "ppv": 0.12389380530973451,
+          "stress_call_rate": 1.0,
+          "balanced_accuracy": 0.5,
+          "ece": 0.5162376192010284
+        },
+        "ge25": {
+          "n_rows": 685,
+          "n_subjects": 7,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "ppv": 0.08759124087591241,
+          "stress_call_rate": 1.0,
+          "balanced_accuracy": 0.5,
+          "ece": 0.5619425357702393
+        },
+        "le21": {
+          "n_rows": 1041,
+          "n_subjects": 22,
+          "tpr": 1.0,
+          "fpr": 0.9989035087719298,
+          "ppv": 0.12403846153846154,
+          "stress_call_rate": 0.9990393852065321,
+          "balanced_accuracy": 0.5005482456140351,
+          "ece": 0.5131603594610055
+        },
+        "missing": {
+          "n_rows": 427,
+          "n_subjects": 5,
+          "tpr": 1.0,
+          "fpr": 1.0,
+          "ppv": 0.08196721311475409,
+          "stress_call_rate": 1.0,
+          "balanced_accuracy": 0.5,
+          "ece": 0.5574563808933989
+        }
+      },
+      "equal_opportunity_difference": 0.0,
+      "equalized_odds_difference": 0.0010964912280702066,
+      "demographic_parity_difference": 0.0009606147934678733,
+      "calibration_gap": 0.04878217630923387
+    }
+  },
+  "maus": {
+    "per_person_sex": false,
+    "note": "MAUS documentation says 2 females. No per-person sex file is in the release."
+  },
+  "cogwear": {
+    "per_person_sex": false,
+    "skin_color": false,
+    "note": "CogWear release used here has no sex and no skin-color file."
+  },
+  "wesad_rows": {
+    "ecg": "results/phase2/wesad_llama31/e1/20261128T121455Z_5750d61e/rows.jsonl.gz",
+    "bvp": "results/phase2/wesad_llama31/e1/20261128T140252Z_af2ac801/rows.jsonl.gz"
+  },
+  "step": {
+    "downloaded": false,
+    "note": "BigIdeasLab_STEP (PhysioNet bigideaslab-step-hr-smartwatch 1.0) returned HTTP 403 on 2026-11-30 for the file listing and for SHA256SUMS.txt. The page says only registered users who sign the data use agreement can access the files. No Fitzpatrick false-alarm table was computed."
+  },
+  "wearable_rows": "results/phase2/wearable_stress/20261129T212005Z_aa9ed08e/rows.jsonl.gz"
+}

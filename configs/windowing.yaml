@@ -29,6 +29,28 @@ wearable_stress:
   # Stress spans are the notebook-shaded blocks. Gaps between tags are
   # non-stress. See src/physio_placebo/data/wearable_stress.py.
 
+stress_predict:
+  window_s: 60.0
+  stride_s: 30.0
+  # Author binary file: 0 non-stress, 1 stress task. Contiguous runs are segments.
+
+empatica_e4stress:
+  window_s: 60.0
+  stride_s: 30.0
+  # Timed prefix only. The arithmetic task has no fixed duration and the zip
+  # has no per-subject end time, so nothing after 27 minutes is windowed.
+
+clas:
+  window_s: 60.0
+  stride_s: 30.0
+  # Baseline is non-stress. Math, Stroop, and IQ blocks are stress.
+  # Neutral blocks are shorter than 60 s, so they yield no window.
+
+wearable_temp:
+  window_s: 60.0
+  stride_s: 30.0
+  # Same tag spans as wearable_stress, on the infrared thermopile.
+
 maus:
   window_s: 60.0
   stride_s: 30.0

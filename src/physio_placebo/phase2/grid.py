@@ -316,6 +316,37 @@ def score_locked_turn1(
     return rows
 
 
+def score_transfer(
+    client,
+    *,
+    source_dataset: str,
+    target_dataset: str,
+    channel: str,
+    choice: dict,
+    exemplar_subjects: Sequence[str],
+    source_channel: str | None = None,
+) -> list[dict]:
+    """Score every target subject. Exemplars come only from the source subjects."""
+    spec = load_phase2_spec()
+    source = _prepared(source_dataset, source_channel or channel, choice["scheme"])
+    pool = source[source["subject"].astype(str).isin(set(map(str, exemplar_subjects)))].copy()
+    if pool.empty:
+        raise ValueError(f"no exemplar windows for {exemplar_subjects}")
+    target = _prepared(target_dataset, channel, choice["scheme"])
+    return score_turn1(
+        client,
+        target,
+        dataset=target_dataset,
+        template_id=choice["template_id"],
+        n_shot=int(choice["n_shot"]),
+        exemplar_pool=pool,
+        seed=int(spec["seed"]),
+        line="",
+        variant="turn1",
+        split="eval",
+    )
+
+
 def eval_summary(rows: Sequence[dict], *, percentile: float, n_bins: int) -> dict:
     frame = _ok([row for row in rows if row["split"] == "eval"])
     dev = _ok([row for row in rows if row["split"] == "dev"])

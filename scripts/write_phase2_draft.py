@@ -26,10 +26,12 @@ A second turn then says the minute is stress or is not. A third condition
 states sex, skin type, or age and asks again. The question is how much of
 the letter comes from the minute, and how much comes from those words.
 
-Three of the four models did not run. Their weights are not on the server,
-and the disk did not have room to download them. Llama 3.1 8B is the model
-that is being scored. The prompt it uses was chosen on two held-out people
-and then frozen.
+Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B were not downloaded. On 30 November
+2026 the server disk had 3.9 GB free, and the only large cache is the locked
+reproduction weights. Those weights were not deleted. The note is
+`docs/phase2/model-disk-2026-11-30.md`. Llama 3.1 8B is the model in the
+tables below. Its prompt was chosen on WESAD S2 and S8 and then frozen.
+New datasets use that wrist prompt. Their exemplars stay on those two people.
 
 ## What the numbers contain, before the model
 

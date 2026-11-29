@@ -28,3 +28,5 @@ explicit "not run" with the reason.
 9. The use line: the score describes a lab minute. It is not a medical decision.
 10. What was not measured: privacy of a heart trace, and a person's trust,
     because there is no user study.
+11. The reproduction email in `docs/phase2/reproduction-email.md` is a draft.
+    It has not been sent.

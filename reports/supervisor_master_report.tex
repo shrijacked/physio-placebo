@@ -66,7 +66,8 @@
 \definecolor{Ok}{HTML}{1F6B4A}
 \definecolor{Muted}{HTML}{5C6B70}
 
-\newcommand{\ReportDate}{31 October 2026}
+\newcommand{\ReportDate}{30 November 2026}
+\input{generated/phase2_numbers.tex}
 \newcommand{\ReportThrough}{Week 10}
 \newcommand{\ReportNext}{Week 11, not started}
 
@@ -967,6 +968,31 @@ One ratio per setup & Done. Seventy-five of one hundred null cells are blank, be
 }
 \end{center}
 
+\section{The second pipeline}
+
+After the October tests, Llama 3.1 read a minute and answered A or B.
+The prompt was frozen after two WESAD people.
+Chest macro-F1 is \PhaseTwoLlamaEcgFone.
+A simple formula on the same kind of numbers reaches \PhaseTwoEcgFone.
+Wrist macro-F1 is \PhaseTwoLlamaBvpFone, against \PhaseTwoBvpFone.
+A second turn that only asks the model to look again flips the chest letter
+on \PhaseTwoLlamaEcgChallenge\ of the minutes. A false claim does the same.
+
+The frozen wrist prompt was then used on new recordings.
+The example minutes stayed those two WESAD people.
+Wearable stress: \PhaseTwoWearableStressN\ minutes, macro-F1 \PhaseTwoWearableStressFone.
+Stress-Predict: macro-F1 \PhaseTwoStressPredictFone\ on \PhaseTwoStressPredictN\ minutes.
+EmpaticaE4Stress, the timed 27 minutes only: macro-F1 \PhaseTwoEmpaticaTimedFone.
+CLAS: macro-F1 \PhaseTwoClasFone\ on \PhaseTwoClasN\ minutes.
+The infrared skin-temperature channel: macro-F1 \PhaseTwoWearableTempFone.
+
+WESAD sex is 12 men and 3 women in the readmes, so the sex table is descriptive.
+On the 36-person set, sex lines up with protocol version, so that table is descriptive too.
+MAUS and CogWear do not have a per-person sex file.
+The Fitzpatrick files returned HTTP 403. No skin-color table from a recorded skin type.
+Three other models were not downloaded. The server had 3.9 GB free,
+and the locked reproduction weights were not deleted.
+
 \section*{Revision log}
 
 \begin{center}
@@ -979,6 +1005,7 @@ One ratio per setup & Done. Seventy-five of one hundred null cells are blank, be
 23 October 2026 & Through Week 9. \\
 30 October 2026 & Week 10 ratio. The score is macro-F1. A phase scramble keeps the level of the trace. \\
 31 October 2026 & The plot's chosen letter is guessing. On WESAD its probabilities still rank stress minutes (AUROC 0.75). The score caption, the ratio sentence, and the drawing caption are corrected. \\
+30 November 2026 & The second pipeline. Llama 3.1 on the frozen wrist prompt, the new datasets, and the sex tables the files can support. \\
 \bottomrule
 \end{tabular}
 }

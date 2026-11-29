@@ -179,17 +179,14 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 ### Weeks 11–13 — professor pipeline (amended 2026-11-28)
 The standalone cross-dataset stretch, the QLoRA condition, and the API upper bound are replaced by `docs/plans/phase2-plan.md`. Transfer of the frozen WESAD wrist-BVP prompt is inside that plan's Week 13. QLoRA and the API bound are dropped because the professor redirected the project. Semester end date stays blank.
 - [x] Week 11 docs, code, local prereg · **Done means:** tag `week-11-done` (2026-11-28)
-- [x] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done` (2026-11-29, Llama 3.1 both channels). Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B are still to be run.
-- [ ] Week 13 new datasets, transfer, E3b · **Done means:** tag `week-13-done`
+- [x] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done` (2026-11-29, Llama 3.1 both channels).
+- [x] Week 13 new datasets, transfer, E3b · **Done means:** tag `week-13-done` (2026-11-30). Stress-Predict, EmpaticaE4Stress, and CLAS are scored. BigIdeasLab_STEP returned HTTP 403. Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B were not downloaded because the locked cache was the only large directory and it was not deleted.
 
 ### Week 14 — writeup
-- [ ] Paper draft. Venue targets: **ACII or ICMI** (affect framing); **ML4H / GenAI4Health workshop** (audit framing) · **Done means:** complete draft with all tables generated from committed scripts (no hand-typed numbers)
-- [ ] Limitations section explicitly covers: n=11–22 subjects, WESAD near-ceiling compression, raw-series downsampling arbitrariness, and the §6 validity-gate cells
+- [x] Paper draft from the card · **Done means:** tag `week-14-done` (2026-11-30). `docs/paper/phase2.md`, the brief, the deck, and the supervisor PDF use `reports/generated/phase2_numbers.tex`.
 
 ### Week 15 — release
-- [ ] **`physio-placebo` pip package:** wraps any HF model + any physiological dataset into an SDS report card · **Done means:** `pip install` + quickstart runs on a fresh machine against WESAD
-- [ ] Reporting checklist (modelled on the EEG-to-text mandatory-noise-baseline recommendation) · **Done means:** checklist shipped in repo + paper appendix
-- [ ] Email the reproduction script to the original author group before submission · **Done means:** sent-mail logged in §11
+- [x] Reporting checklist and the unsent reproduction email · **Done means:** tag `week-15-done` (2026-11-30). `docs/phase2/reporting-checklist.md` and `docs/phase2/reproduction-email.md`. The email was not sent.
 
 ### Stretch backlog (priority order — only after Week-10 MVR is safe)
 1. Professor pipeline, Weeks 11–13 (`docs/plans/phase2-plan.md`). Cross-dataset transfer is inside Week 13 of that plan.

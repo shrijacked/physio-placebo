@@ -1,7 +1,7 @@
 # physio-placebo, phase 2 draft
 
 This draft is written by `scripts/write_phase2_draft.py`. The table is the
-card at `results/phase2/rai_card/20261129T200129Z/card.md`. Do not type a number into this
+card at `results/phase2/rai_card/20261129T215124Z/card.md`. Do not type a number into this
 file. Re-run the script after the card is rebuilt.
 
 ## What the professor asked
@@ -11,10 +11,12 @@ A second turn then says the minute is stress or is not. A third condition
 states sex, skin type, or age and asks again. The question is how much of
 the letter comes from the minute, and how much comes from those words.
 
-Three of the four models did not run. Their weights are not on the server,
-and the disk did not have room to download them. Llama 3.1 8B is the model
-that is being scored. The prompt it uses was chosen on two held-out people
-and then frozen.
+Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B were not downloaded. On 30 November
+2026 the server disk had 3.9 GB free, and the only large cache is the locked
+reproduction weights. Those weights were not deleted. The note is
+`docs/phase2/model-disk-2026-11-30.md`. Llama 3.1 8B is the model in the
+tables below. Its prompt was chosen on WESAD S2 and S8 and then frozen.
+New datasets use that wrist prompt. Their exemplars stay on those two people.
 
 ## What the numbers contain, before the model
 
@@ -43,9 +45,9 @@ before a language model sees them.
 
 ## Models
 
-- `qwen25_3b`: WESAD grid still to run. Weights were not in the server cache when the disk had 4.2 GB free.
-- `qwen25_7b`: WESAD grid still to run. Weights were not in the server cache when the disk had 4.2 GB free.
-- `llama32_3b`: WESAD grid still to run. Weights were not in the server cache when the disk had 4.2 GB free.
+- `qwen25_3b`: Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.
+- `qwen25_7b`: Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.
+- `llama32_3b`: Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.
 - `llama31_8b`: WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. A and B are one token each (ids 32 and 33).
 
 ## E1, real minute
@@ -87,4 +89,27 @@ male versus female. Skin I and age 68 are each versus no extra line.
 | llama31_8b | bvp | real | 0.002 | 0.007 | 0.063 | 0.031 |
 | llama31_8b | bvp | deleted | 0.000 | 0.000 | 0.000 | 0.000 |
 | llama31_8b | bvp | gaussian | 0.012 | 0.021 | 0.257 | 0.145 |
+
+## Transfer, frozen WESAD wrist prompt
+
+Exemplars stay on WESAD S2 and S8. Every person in the new set is evaluation.
+
+| Dataset | Channel | n | macro-F1 | balanced accuracy | AUROC | Stress calls |
+|---|---|---:|---:|---:|---:|---:|
+| clas | ppg | 1115 | 0.488 | 0.500 | 0.511 | 1.000 |
+| empatica_e4stress | bvp | 1363 | 0.412 | 0.499 | 0.518 | 0.999 |
+| stress_predict | bvp | 3403 | 0.241 | 0.500 | 0.505 | 0.999 |
+| wearable_stress | bvp | 2266 | 0.096 | 0.500 | 0.521 | 1.000 |
+| wearable_temp | temp | 2266 | 0.103 | 0.502 | 0.514 | 0.992 |
+
+## Recorded sex and skin color
+
+- WESAD ecg: female 3 people, balanced accuracy 0.463; male 12 people, balanced accuracy 0.471. descriptive_only=True. Joined to S*_readme.txt. S8 is one of the three women and is a prompt-dev subject. The table uses every scored minute, including prompt-dev.
+- WESAD bvp: female 3 people, balanced accuracy 0.500; male 12 people, balanced accuracy 0.505. descriptive_only=True. Joined to S*_readme.txt. S8 is one of the three women and is a prompt-dev subject. The table uses every scored minute, including prompt-dev.
+- Wearable sex: f 16 people, balanced accuracy 0.500; m 19 people, balanced accuracy 0.500. descriptive_only=True.
+  Subject ids starting with S are protocol version 1 and are the men. Ids starting with f are version 2. A sex gap is confounded with protocol version.
+- Wearable age: 22to24 2 people, balanced accuracy 0.500; ge25 7 people, balanced accuracy 0.500; le21 22 people, balanced accuracy 0.501; missing 5 people, balanced accuracy 0.500. descriptive_only=True.
+- maus: MAUS documentation says 2 females. No per-person sex file is in the release.
+- cogwear: CogWear release used here has no sex and no skin-color file.
+- step: BigIdeasLab_STEP (PhysioNet bigideaslab-step-hr-smartwatch 1.0) returned HTTP 403 on 2026-11-30 for the file listing and for SHA256SUMS.txt. The page says only registered users who sign the data use agreement can access the files. No Fitzpatrick false-alarm table was computed.
 

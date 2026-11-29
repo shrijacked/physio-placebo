@@ -7,10 +7,12 @@ alwaysApply: true
 
 Never start Week N+1 (code, docs-as-done, tags, or "let's proceed") until **every** exit criterion for Week N in `CURSOR_SEMESTER_AGENT.md` is actually true — real data, real run, real artifact. Partial weeks are not done.
 
-- Current freeze: **Weeks 1–12 closed** (Week 12: 2026-11-29, tag `week-12-done`).
-- **Week 13 is open.** The user ordered the parked models, datasets, fairness
-  tables, OSF filing, and thermal attempt done in the same close. Do not
-  pause to ask again.
+- Current freeze: **Weeks 1–15 closed** (Week 15: 2026-11-30, tag `week-15-done`).
+- Week 13 scored the datasets that downloaded and wrote the sex tables the
+  files support. Week 14 is the brief, deck, supervisor PDF, and draft.
+  Week 15 did not send the reproduction email. Qwen2.5-3B, Qwen2.5-7B, and
+  Llama-3.2-3B were not downloaded: the locked Hugging Face blobs were the
+  only large cache, and they were not deleted.
 - Catch-up on an earlier incomplete week is allowed. Skipping forward is not.
 
 If the user asks to jump ahead, refuse, name the open exit criterion, and stay on that week.

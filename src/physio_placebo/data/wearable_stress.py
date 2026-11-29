@@ -72,6 +72,41 @@ def segments_from_tags(tag_seconds: list[float], version: str) -> list[Segment]:
     return out
 
 
+def shift_segments(spans: list[Segment], shift_s: float) -> list[Segment]:
+    """Move tag spans onto another sensor's clock. A negative start is clipped."""
+    out = []
+    for seg in spans:
+        start = seg.start_s + shift_s
+        end = seg.end_s + shift_s
+        if end <= 0:
+            continue
+        if start < 0:
+            start = 0.0
+        if end > start:
+            out.append(Segment(start, end, seg.label, seg.name))
+    return out
+
+
+def load_temperature(raw_dir: Path | str, subject: str) -> Recording:
+    """Infrared thermopile on the same session clock as the BVP tags.
+
+    The tag times are measured from the BVP file's start. The temperature
+    file has its own start, so the spans are shifted by that difference.
+    """
+    root = Path(raw_dir) / subject
+    bvp_start, _bvp_fs, _bvp = read_e4_series(root / "BVP.csv")
+    tags = read_e4_tags(root / "tags.csv")
+    seconds = [0.0] + [_seconds_between(bvp_start, tag) for tag in tags]
+    spans = segments_from_tags(seconds, version_for(subject))
+    temp_start, fs, temp = read_e4_series(root / "TEMP.csv")
+    shift = (bvp_start - temp_start).total_seconds()
+    return Recording(
+        channels={"temp": temp},
+        fs={"temp": fs},
+        segments=shift_segments(spans, shift),
+    )
+
+
 def load_subject(raw_dir: Path | str, subject: str) -> Recording:
     root = Path(raw_dir) / subject
     start, fs, bvp = read_e4_series(root / "BVP.csv")

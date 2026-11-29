@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-11-29T21:37:50.669475+00:00",
+  "git_sha": "21510614c7e7bc04f6a149612f1231516253ae96",
+  "config": {
+    "experiment": "transfer",
+    "client": "vllm",
+    "model": "llama31_8b",
+    "dataset": "empatica_e4stress",
+    "source": "wesad",
+    "channel": "bvp",
+    "exemplars": [
+      "S2",
+      "S8"
+    ],
+    "template_id": "minimal",
+    "n_shot": 4,
+    "scheme": "uniform_stride"
+  },
+  "config_sha256": "9d69c7a591fee9ebd4638553f7faec2ea32e011903bac49cbc8b88e0eac24d53",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "neurokit2": "0.2.13",
+    "cvxopt": "1.3.3"
+  },
+  "sync_manifest": {
+    "host": "local",
+    "note": "no server sync on this run"
+  },
+  "client": "vllm",
+  "summary": {
+    "n": 1363,
+    "confusion": {
+      "tp": 956,
+      "tn": 0,
+      "fp": 406,
+      "fn": 1
+    },
+    "sensitivity": 0.9989550679205852,
+    "specificity": 0.0,
+    "ppv": 0.7019089574155654,
+    "npv": 0.0,
+    "stress_call_rate": 0.9992663242846662,
+    "tpr": 0.9989550679205852,
+    "fpr": 1.0,
+    "macro_f1": 0.4122466580422596,
+    "balanced_accuracy": 0.4994775339602926,
+    "auroc": 0.5179221293965646,
+    "brier": 0.21249420648697573,
+    "ece": 0.056922042744162946,
+    "person_gap_macro_f1": {
+      "min": 0.4050632911392405,
+      "max": 0.4125,
+      "gap": 0.007436708860759478
+    },
+    "person_gap_balanced_accuracy": {
+      "min": 0.48484848484848486,
+      "max": 0.5,
+      "gap": 0.015151515151515138
+    },
+    "aurc": 0.28916893915477926,
+    "tau": NaN,
+    "n_failures": 0
+  }
+}

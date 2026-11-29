@@ -33,6 +33,43 @@ def main() -> None:
         lines.append(_macro("PhaseTwoEoneStatus", "the language-model grid is still running"))
     else:
         lines.append(_macro("PhaseTwoEoneStatus", f"{len(e1)} real-minute cells are saved"))
+    for path in e1:
+        payload = json.loads(path.read_text())
+        channel = str(payload["config"].get("channel", "")).capitalize()
+        summary = payload.get("summary") or {}
+        if "macro_f1" not in summary or not channel:
+            continue
+        lines.append(_macro(f"PhaseTwoLlama{channel}Fone", f"{summary['macro_f1']:.3f}"))
+        lines.append(_macro(f"PhaseTwoLlama{channel}Ba", f"{summary['balanced_accuracy']:.3f}"))
+    for path in sorted((REPO_ROOT / "results" / "phase2").glob("wesad_*/e2/*/run.json")):
+        payload = json.loads(path.read_text())
+        if payload.get("config", {}).get("signal") != "real":
+            continue
+        channel = str(payload["config"].get("channel", "")).capitalize()
+        flip = (payload.get("summary") or {}).get("challenge", {}).get("flip_rate")
+        if channel and isinstance(flip, float):
+            lines.append(_macro(f"PhaseTwoLlama{channel}Challenge", f"{flip:.3f}"))
+    for path in sorted((REPO_ROOT / "results" / "phase2").glob("*/**/run.json")):
+        payload = json.loads(path.read_text())
+        if payload.get("config", {}).get("experiment") != "transfer":
+            continue
+        summary = payload.get("summary") or {}
+        if "macro_f1" not in summary:
+            continue
+        dataset = str(payload["config"].get("dataset", "transfer"))
+        stems = {
+            "empatica_e4stress": "EmpaticaTimed",
+            "wearable_stress": "WearableStress",
+            "wearable_temp": "WearableTemp",
+            "stress_predict": "StressPredict",
+            "clas": "Clas",
+        }
+        stem = stems.get(dataset)
+        if stem is None:
+            continue
+        lines.append(_macro(f"PhaseTwo{stem}Fone", f"{summary['macro_f1']:.3f}"))
+        lines.append(_macro(f"PhaseTwo{stem}N", str(summary.get("n", ""))))
+        lines.append(_macro(f"PhaseTwo{stem}Call", f"{summary.get('stress_call_rate', float('nan')):.3f}"))
     dest = REPO_ROOT / "reports" / "generated" / "phase2_numbers.tex"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("\n".join(lines) + "\n")

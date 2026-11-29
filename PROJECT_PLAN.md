@@ -179,7 +179,7 @@ OSF pre-registration (Week 3) covers: SDS definition, the surrogate ladder, the 
 ### Weeks 11–13 — professor pipeline (amended 2026-11-28)
 The standalone cross-dataset stretch, the QLoRA condition, and the API upper bound are replaced by `docs/plans/phase2-plan.md`. Transfer of the frozen WESAD wrist-BVP prompt is inside that plan's Week 13. QLoRA and the API bound are dropped because the professor redirected the project. Semester end date stays blank.
 - [x] Week 11 docs, code, local prereg · **Done means:** tag `week-11-done` (2026-11-28)
-- [ ] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done`
+- [x] Week 12 WESAD E1, E2, E3a · **Done means:** tag `week-12-done` (2026-11-29, Llama 3.1 both channels). Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B are still to be run.
 - [ ] Week 13 new datasets, transfer, E3b · **Done means:** tag `week-13-done`
 
 ### Week 14 — writeup

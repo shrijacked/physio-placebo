@@ -7,10 +7,10 @@ alwaysApply: true
 
 Never start Week N+1 (code, docs-as-done, tags, or "let's proceed") until **every** exit criterion for Week N in `CURSOR_SEMESTER_AGENT.md` is actually true — real data, real run, real artifact. Partial weeks are not done.
 
-- Current freeze: **Weeks 1–11 closed** (Week 11: 2026-11-28, tag `week-11-done`).
-- **Week 12 is open** in the same execution. On 2026-11-28 the user ordered
-  Weeks 11–15 done in one go (`docs/plans/phase2-plan.md`). Do not pause
-  between them to ask again.
+- Current freeze: **Weeks 1–12 closed** (Week 12: 2026-11-29, tag `week-12-done`).
+- **Week 13 is open.** The user ordered the parked models, datasets, fairness
+  tables, OSF filing, and thermal attempt done in the same close. Do not
+  pause to ask again.
 - Catch-up on an earlier incomplete week is allowed. Skipping forward is not.
 
 If the user asks to jump ahead, refuse, name the open exit criterion, and stay on that week.

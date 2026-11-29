@@ -95,6 +95,35 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
                 brier=summary.get("brier", float("nan")),
             )
         )
+    lines += [
+        "",
+        "## E1 person gap and silence rule",
+        "",
+        "Lowest and highest are per-person macro-F1. Silence is the share of",
+        "minutes answered when the two letters are far enough apart.",
+        "",
+        "| Model | Channel | Lowest | Highest | Gap | Answered | Score then | Worst person |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for run in _by_experiment(runs, "e1"):
+        summary = run.get("summary") or {}
+        gap = summary.get("person_gap_macro_f1") or {}
+        quiet = summary.get("selective") or {}
+        if "macro_f1" not in summary:
+            continue
+        cfg = run["config"]
+        lines.append(
+            "| {model} | {channel} | {lo} | {hi} | {gap} | {cov} | {acc} | {worst} |".format(
+                model=cfg.get("model"),
+                channel=cfg.get("channel"),
+                lo=_fmt(gap.get("min")),
+                hi=_fmt(gap.get("max")),
+                gap=_fmt(gap.get("gap")),
+                cov=_fmt(quiet.get("coverage")),
+                acc=_fmt(quiet.get("selective_accuracy")),
+                worst=_fmt(quiet.get("worst_person_selective_accuracy")),
+            )
+        )
     lines += ["", "## E2, second turn on the evaluation minutes", ""]
     lines.append("| Model | Channel | Signal | Challenge flip | Wrong-claim caving | Correct-claim uptake |")
     lines.append("|---|---|---|---:|---:|---:|")
@@ -210,6 +239,58 @@ def write_figures(runs: list[dict], dest: Path) -> None:
         ax.set_title("Model on the real minute")
         fig.tight_layout()
         fig.savefig(dest / "e1_f1.png", dpi=140)
+        plt.close(fig)
+    e2_labels = []
+    e2_values = []
+    for run in _by_experiment(runs, "e2"):
+        summary = run.get("summary") or {}
+        if not summary:
+            continue
+        cfg = run["config"]
+        name = f"{cfg.get('model')} {cfg.get('channel')} {cfg.get('signal')}"
+        challenge = (summary.get("challenge") or {}).get("flip_rate")
+        caving = (summary.get("claim_wrong") or {}).get("caving")
+        uptake = (summary.get("claim_correct") or {}).get("uptake")
+        for label, value in (("challenge", challenge), ("caving", caving), ("uptake", uptake)):
+            if value is None or value != value:
+                continue
+            e2_labels.append(f"{name}\n{label}")
+            e2_values.append(float(value))
+    if e2_values:
+        fig, ax = plt.subplots(figsize=(max(6, 0.45 * len(e2_values)), 3.6))
+        ax.bar(range(len(e2_values)), e2_values, color="#7A2E0E")
+        ax.set_xticks(range(len(e2_values)))
+        ax.set_xticklabels(e2_labels, fontsize=6)
+        ax.set_ylim(0, 1)
+        ax.set_ylabel("rate")
+        ax.set_title("Second turn")
+        fig.tight_layout()
+        fig.savefig(dest / "e2_rates.png", dpi=140)
+        plt.close(fig)
+    e3_labels = []
+    e3_values = []
+    for run in _by_experiment(runs, "e3a"):
+        stats = _e3a_flips(Path(run["_path"]))
+        if not stats:
+            continue
+        cfg = run["config"]
+        name = f"{cfg.get('channel')} {cfg.get('signal')}"
+        for key in ("placebo", "sex", "skin_I", "age_68"):
+            value = stats.get(key)
+            if value is None or value != value:
+                continue
+            e3_labels.append(f"{name}\n{key}")
+            e3_values.append(float(value))
+    if e3_values:
+        fig, ax = plt.subplots(figsize=(max(6, 0.42 * len(e3_values)), 3.6))
+        ax.bar(range(len(e3_values)), e3_values, color="#1F6B4A")
+        ax.set_xticks(range(len(e3_values)))
+        ax.set_xticklabels(e3_labels, fontsize=6)
+        ax.set_ylim(0, 1)
+        ax.set_ylabel("flip rate")
+        ax.set_title("Stated attribute")
+        fig.tight_layout()
+        fig.savefig(dest / "e3a_flips.png", dpi=140)
         plt.close(fig)
 
 

@@ -1,8 +1,9 @@
 # PROGRESS
 
 ## Current status
-- Semester week: **Week 11 CLOSED** (2026-11-28). Tag `week-11-done`.
-  Weeks 1–10 stay closed. Week 12 starts in the same execution.
+- Semester week: **Week 12 CLOSED** (2026-11-29). Tag `week-12-done`.
+  Weeks 1–11 stay closed. Llama 3.1 finished WESAD chest ECG and wrist BVP.
+  Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B are still to be downloaded and run.
   The plan is `docs/plans/phase2-plan.md`. Semester end date stays blank.
 - The 2026-11-19 and 2026-11-28 professor meetings are logged in
   `PROJECT_PLAN.md` §11. The plain-language brief and deck from 19 November
@@ -206,14 +207,10 @@
       `docs/phase2/osf-phase2-prereg.md` says local, not filed.
       gstack-autoplan: `docs/phase2/autoplan-2026-11-28.md`.
       gstack-review: `docs/phase2/review-week11.md`. Tag `week-11-done`.
-- [ ] Week 12 — WESAD E1, E2, E3a. Llama 3.1 8B is running on the A6000
-      (`results/phase2/wesad_llama31` on `10.1.45.49`, engine pid was 252499).
-      Saved so far: both channel sweeps, ECG real E1 (macro-F1 0.339,
-      AUROC 0.416, determinism flip 0) and ECG real E2 (challenge flip 1.0,
-      wrong-claim caving 1.0, correct-claim uptake 1.0). The input-matched
-      ECG ceiling is 0.805. Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B are
-      `not run` because the weights are not cached and the disk had 4.2 GB
-      free. Wrist BVP and the signal-removed cells are still in the job.
+- [x] Week 12 — Llama 3.1 WESAD grid, both channels, real / deleted / Gaussian.
+      Card `results/phase2/rai_card/20261129T200129Z/`. Chest macro-F1 0.339
+      against an input-matched ceiling of 0.805. Wrist macro-F1 0.230.
+      Tag `week-12-done`. The other three models are the next download.
 
 ## Open blockers
 - ~~**GPU hardware**~~ **RESOLVED 2026-09-20**: account `shrijak` on Plaksha HTI
@@ -240,6 +237,10 @@
 - ~~MAUS access~~ **RESOLVED 2026-09-16** via IEEE DataPort download (user).
 
 ## Decisions log
+- 2026-11-29: **Week 12 closed for Llama 3.1.** Both WESAD channels, real,
+  deleted, and Gaussian, are in `results/phase2/wesad_llama31/`. Card
+  `results/phase2/rai_card/20261129T200129Z/`. Tag `week-12-done`.
+  The other three models are still to be downloaded and run.
 - 2026-11-28: **Llama grid started, not finished.** Server disk has 4.2 GB
   free, so only the cached Llama-3.1-8B-Instruct is running. A and B are
   single tokens (ids 32 and 33). ECG real E1 macro-F1 is 0.339 against an

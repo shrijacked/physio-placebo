@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-12-01T06:39:57.966469+00:00",
+  "git_sha": "21510614c7e7bc04f6a149612f1231516253ae96",
+  "config": {
+    "experiment": "e1",
+    "client": "vllm",
+    "model": "llama32_3b",
+    "dataset": "wesad",
+    "channel": "ecg"
+  },
+  "config_sha256": "ddcbbe0a09a9995dc0be18cd16ebbfaa10b4bba370e695d57900ab1d10702bff",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "neurokit2": "0.2.13",
+    "cvxopt": "1.3.3"
+  },
+  "sync_manifest": {
+    "host": "local",
+    "note": "no server sync on this run"
+  },
+  "client": "vllm",
+  "summary": {
+    "n": 906,
+    "confusion": {
+      "tp": 160,
+      "tn": 258,
+      "fp": 377,
+      "fn": 111
+    },
+    "sensitivity": 0.5904059040590406,
+    "specificity": 0.4062992125984252,
+    "ppv": 0.297951582867784,
+    "npv": 0.6991869918699187,
+    "stress_call_rate": 0.5927152317880795,
+    "tpr": 0.5904059040590406,
+    "fpr": 0.5937007874015748,
+    "macro_f1": 0.4549919135339829,
+    "balanced_accuracy": 0.49835255832873293,
+    "auroc": 0.502446465409536,
+    "brier": 0.2601860875095815,
+    "ece": 0.08807549717645047,
+    "person_gap_macro_f1": {
+      "min": 0.2414639133101615,
+      "max": 0.5920608108108107,
+      "gap": 0.35059689750064926
+    },
+    "person_gap_balanced_accuracy": {
+      "min": 0.30952380952380953,
+      "max": 0.6846938775510204,
+      "gap": 0.37517006802721087
+    },
+    "aurc": 0.5716574399650562,
+    "selective": {
+      "coverage": 0.7152317880794702,
+      "selective_accuracy": 0.4367283950617284,
+      "worst_person_selective_accuracy": 0.19607843137254902,
+      "tau": 0.09375
+    },
+    "tau": 0.09375,
+    "n_failures": 0
+  },
+  "determinism": {
+    "flip_rate": 0.0,
+    "mean_abs_margin_change": 0.0,
+    "n": 906
+  }
+}

@@ -686,13 +686,45 @@ because the men are protocol version 1 and the women are version 2.
 MAUS has no per-person sex file. The documentation says 2 women.
 CogWear has no sex file and no skin-color file.
 The Fitzpatrick download was refused: the PhysioNet page returned 403
-unless a data-use agreement is signed. No skin-color table was computed
-from a person's recorded skin type.
+unless a data-use agreement is signed.
+W3-PPG is a public pulse recording that does store sex and Fitzpatrick type.
+Its windows are 30 seconds of sitting still, because no still bout lasts 60 seconds.
+There is no stress task, so a stress call is a false alarm.
+Llama 3.1 calls stress on \PhaseTwoLlamaWthreeCall\ of \PhaseTwoLlamaWthreeN\ minutes.
+Qwen2.5-3B calls stress on \PhaseTwoQwenSmallWthreeCall.
+Qwen2.5-7B calls stress on \PhaseTwoQwenMidWthreeCall.
+Llama-3.2-3B calls stress on \PhaseTwoLlamaThreeTwoWthreeCall.
+The windowed people are \PhaseTwoWthreeSexFSubjects\ women and \PhaseTwoWthreeSexMSubjects\ men.
+Both groups have at least ten people, and sex is not tied to a protocol version, so that table is scored.
+The false-alarm rate for women and men is
+\PhaseTwoLlamaWthreeSexFCall\ and \PhaseTwoLlamaWthreeSexMCall\ for Llama 3.1,
+\PhaseTwoQwenSmallWthreeSexFCall\ and \PhaseTwoQwenSmallWthreeSexMCall\ for Qwen2.5-3B,
+\PhaseTwoQwenMidWthreeSexFCall\ and \PhaseTwoQwenMidWthreeSexMCall\ for Qwen2.5-7B,
+and \PhaseTwoLlamaThreeTwoWthreeSexFCall\ and \PhaseTwoLlamaThreeTwoWthreeSexMCall\ for Llama-3.2-3B.
+Type III has \PhaseTwoWthreeSkinIIISubjects\ of those people.
+The other phototypes in the windowed set are below ten, so the skin table is descriptive.
+The false-alarm rate is still printed.
+On Type III, Llama 3.1's rate is \PhaseTwoLlamaWthreeSkinIIICall.
+On Type I it is \PhaseTwoLlamaWthreeSkinICall.
+Llama-3.2-3B's frozen template says ``60-second'' even though these windows are 30 seconds.
+The other three frozen wrist templates do not name a duration.
 Stated skin type in the prompt is a different test. It is already on the card.
 
-Three other models were not downloaded.
-The server disk had 3.9 GB free, and the only large cache holds the locked
-reproduction weights. Those weights were not deleted.
+Qwen2.5-3B scores \PhaseTwoQwenSmallEcgFone\ on the chest minute and
+\PhaseTwoQwenSmallBvpFone\ on the wrist minute.
+Qwen2.5-7B scores \PhaseTwoQwenMidEcgFone\ on the chest and
+\PhaseTwoQwenMidBvpFone\ on the wrist.
+Llama-3.2-3B scores \PhaseTwoLlamaThreeTwoEcgFone\ on the chest minute and
+\PhaseTwoLlamaThreeTwoBvpFone\ on the wrist minute.
+Each of those three then read the new recordings with its own frozen wrist prompt.
+The example minutes stayed the same two WESAD people.
+On the wearable stress set, Qwen2.5-3B has macro-F1 \PhaseTwoQwenSmallWearableStressFone\
+and calls stress on \PhaseTwoQwenSmallWearableStressCall.
+Qwen2.5-7B has macro-F1 \PhaseTwoQwenMidWearableStressFone\
+and calls stress on \PhaseTwoQwenMidWearableStressCall.
+Llama-3.2-3B has macro-F1 \PhaseTwoLlamaThreeTwoWearableStressFone\
+and calls stress on \PhaseTwoLlamaThreeTwoWearableStressCall.
+The card has the other four sets for each model.
 
 \section{Where the claims come from}
 

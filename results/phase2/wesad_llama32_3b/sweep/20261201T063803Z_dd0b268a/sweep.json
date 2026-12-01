@@ -1,0 +1,206 @@
+[
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "instruction",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.5005208333333333,
+    "macro_f1": 0.22727272727272727
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "instruction",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.47018229166666664,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "clinical",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.36875,
+    "auroc": 0.3401041666666667,
+    "macro_f1": 0.22414843533647189
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "clinical",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.422265625,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "minimal",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.437890625,
+    "macro_f1": 0.22727272727272727
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "bin_mean",
+    "template_id": "minimal",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.4947916666666667,
+    "auroc": 0.46341145833333336,
+    "macro_f1": 0.41125541125541126
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "instruction",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.3828125,
+    "macro_f1": 0.22727272727272727
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "instruction",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.6080729166666666,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "clinical",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5010416666666666,
+    "auroc": 0.5553385416666667,
+    "macro_f1": 0.2733957603263055
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "clinical",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.5084635416666666,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "minimal",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.45247395833333326,
+    "macro_f1": 0.22727272727272727
+  },
+  {
+    "dataset": "wesad",
+    "model": "llama32_3b",
+    "channel": "bvp",
+    "scheme": "uniform_stride",
+    "template_id": "minimal",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.5002604166666667,
+    "macro_f1": 0.41379310344827586
+  }
+]

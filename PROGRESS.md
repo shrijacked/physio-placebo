@@ -2,11 +2,12 @@
 
 ## Current status
 - Semester week: **Week 15 CLOSED** (2026-11-30). Tag `week-15-done`.
-  Weeks 1–14 stay closed. Llama 3.1 scored WESAD and the new sets that
-  downloaded. Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B were not downloaded:
-  the locked Hugging Face blobs were the only large cache, and they were
-  not deleted. OSF filing stopped on the login page. The reproduction email
-  was not sent. Semester end date stays blank.
+  Weeks 1–14 stay closed. All four models have a WESAD grid. Each model
+  scored the extra sets with its own frozen wrist prompt, and W3-PPG
+  supplies the recorded sex table and the descriptive Fitzpatrick
+  false-alarm rates. Card `results/phase2/rai_card/20261201T145733Z/`.
+  OSF is not filed. The reproduction email was not sent.
+  BigIdeasLab STEP returned HTTP 403. Semester end date stays blank.
 - The 2026-11-19 and 2026-11-28 professor meetings are logged in
   `PROJECT_PLAN.md` §11. The plain-language brief and deck from 19 November
   are `reports/responsible_trust_brief.tex` and
@@ -239,6 +240,14 @@
 - ~~MAUS access~~ **RESOLVED 2026-09-16** via IEEE DataPort download (user).
 
 ## Decisions log
+- 2026-12-01: **Four-model transfer and W3-PPG.** Qwen2.5-3B, Qwen2.5-7B, and
+  Llama-3.2-3B scored the five extra sets with their own frozen WESAD wrist
+  prompts. Exemplars stayed S2 and S8. W3-PPG windows are 30 s of sitting
+  still, because the longest still bout is 56 s. There is no stress task, so
+  a stress call is a false alarm. Sex is scored. Skin is descriptive. The
+  rates are in `results/phase2/rai_card/20261201T145733Z/` and
+  `docs/phase2/generated/fairness_tables.json`. OSF was not filed. The
+  reproduction email was not sent.
 - 2026-11-30: **Weeks 13–15 closed.** Card
   `results/phase2/rai_card/20261129T215124Z/`. Llama 3.1 transfer scores are
   on the card. STEP returned HTTP 403. The three uncached models were not

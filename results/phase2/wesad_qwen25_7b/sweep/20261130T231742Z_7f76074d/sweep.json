@@ -1,0 +1,206 @@
+[
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "instruction",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.5778645833333333,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "instruction",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.6489583333333333,
+    "auroc": 0.7253906250000001,
+    "macro_f1": 0.6031425364758698
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "clinical",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.58125,
+    "auroc": 0.6071614583333333,
+    "macro_f1": 0.5517162991588997
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "clinical",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.6760416666666667,
+    "auroc": 0.7489583333333334,
+    "macro_f1": 0.6490734224724373
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "minimal",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.5122395833333333,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "bin_mean",
+    "template_id": "minimal",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5677083333333334,
+    "auroc": 0.701171875,
+    "macro_f1": 0.49129939827614244
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "instruction",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5,
+    "auroc": 0.4389322916666667,
+    "macro_f1": 0.41379310344827586
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "instruction",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5135416666666667,
+    "auroc": 0.6197916666666667,
+    "macro_f1": 0.4264705882352941
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "clinical",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.44375,
+    "auroc": 0.4295572916666667,
+    "macro_f1": 0.2574998592896944
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "clinical",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.503125,
+    "auroc": 0.6013020833333333,
+    "macro_f1": 0.45662525313338076
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "minimal",
+    "n_shot": 0,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.484375,
+    "auroc": 0.4962239583333334,
+    "macro_f1": 0.40611353711790393
+  },
+  {
+    "dataset": "wesad",
+    "model": "qwen25_7b",
+    "channel": "ecg",
+    "scheme": "uniform_stride",
+    "template_id": "minimal",
+    "n_shot": 4,
+    "prompt_dev_subjects": [
+      "S2",
+      "S8"
+    ],
+    "n_scored": 136,
+    "n_failures": 0,
+    "balanced_accuracy": 0.5520833333333334,
+    "auroc": 0.6326822916666667,
+    "macro_f1": 0.4701298701298701
+  }
+]

@@ -51,6 +51,12 @@ wearable_temp:
   stride_s: 30.0
   # Same tag spans as wearable_stress, on the infrared thermopile.
 
+w3_ppg:
+  window_s: 30.0
+  stride_s: 30.0
+  # Sitting still only. The longest still bout is 56 s, so a 60 s window
+  # does not fit. There is no stress task. A stress call is a false alarm.
+
 maus:
   window_s: 60.0
   stride_s: 30.0

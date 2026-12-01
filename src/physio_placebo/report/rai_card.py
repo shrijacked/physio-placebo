@@ -177,10 +177,13 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
         "",
         "## Transfer, frozen WESAD wrist prompt",
         "",
-        "Exemplars stay on WESAD S2 and S8. Every person in the new set is evaluation.",
+        "Each model uses its own frozen WESAD wrist prompt. Exemplars stay S2 and S8.",
+        "Every person in the new set is evaluation.",
+        "W3-PPG rows are sitting still and labeled non-stress. Macro-F1 there rewards",
+        "never saying stress. The stress-call column is the false-alarm rate.",
         "",
-        "| Dataset | Channel | n | macro-F1 | balanced accuracy | AUROC | Stress calls |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| Model | Dataset | Channel | n | macro-F1 | balanced accuracy | AUROC | Stress calls |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
     ]
     for run in _by_experiment(runs, "transfer"):
         summary = run.get("summary") or {}
@@ -188,7 +191,8 @@ def render_markdown(runs: list[dict], *, not_run: dict | None = None) -> str:
             continue
         cfg = run["config"]
         lines.append(
-            "| {dataset} | {channel} | {n} | {f1:.3f} | {ba:.3f} | {au:.3f} | {call:.3f} |".format(
+            "| {model} | {dataset} | {channel} | {n} | {f1:.3f} | {ba:.3f} | {au:.3f} | {call:.3f} |".format(
+                model=cfg.get("model"),
                 dataset=cfg.get("dataset"),
                 channel=cfg.get("channel"),
                 n=summary.get("n", ""),
@@ -239,7 +243,29 @@ def _fairness_lines() -> list[str]:
         block = payload.get(key)
         if isinstance(block, dict) and block.get("note"):
             lines.append(f"- {key}: {block['note']}")
+    w3 = payload.get("w3_ppg") or {}
+    if w3.get("note"):
+        lines.append(f"- W3-PPG: {w3['note']}")
+    for model, table in sorted((w3.get("models") or {}).items()):
+        lines.append(
+            f"- W3-PPG {model} sex: {_call_counts(table.get('sex') or {})}. "
+            f"descriptive_only={table.get('sex', {}).get('descriptive_only')}."
+        )
+        lines.append(
+            f"- W3-PPG {model} skin: {_call_counts(table.get('skin') or {})}. "
+            f"descriptive_only={table.get('skin', {}).get('descriptive_only')}."
+        )
     return lines or ["No group table was written."]
+
+
+def _call_counts(table: dict) -> str:
+    groups = table.get("groups") or {}
+    parts = []
+    for name, block in groups.items():
+        rate = block.get("stress_call_rate")
+        rate_s = f"{float(rate):.3f}" if isinstance(rate, float) else "nan"
+        parts.append(f"{name} {block.get('n_subjects')} people, false-alarm {rate_s}")
+    return "; ".join(parts)
 
 
 def _fmt(value) -> str:

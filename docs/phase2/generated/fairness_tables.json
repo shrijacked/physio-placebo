@@ -190,7 +190,400 @@
   },
   "step": {
     "downloaded": false,
-    "note": "BigIdeasLab_STEP (PhysioNet bigideaslab-step-hr-smartwatch 1.0) returned HTTP 403 on 2026-11-30 for the file listing and for SHA256SUMS.txt. The page says only registered users who sign the data use agreement can access the files. No Fitzpatrick false-alarm table was computed."
+    "note": "BigIdeasLab_STEP (PhysioNet bigideaslab-step-hr-smartwatch 1.0) returned HTTP 403 on 2026-11-30 for the file listing and for SHA256SUMS.txt. The page says only registered users who sign the data use agreement can access the files. No Fitzpatrick table was computed from STEP. The recorded-skin table is W3-PPG."
+  },
+  "w3_ppg": {
+    "note": "Windows are 30 s of sitting still. The longest still bout is 56 s, so a 60 s window does not fit. There is no stress task. A stress call is a false alarm. Sex is scored when both groups have at least 10 people. Skin stays descriptive when any phototype in the scored rows has fewer than 10 people, and the rate is still printed. The frozen template for llama32_3b says 60-second. These windows are 30 seconds.",
+    "models": {
+      "llama31_8b": {
+        "unmatched_rows": 0,
+        "sex": {
+          "group_col": "sex",
+          "min_subjects": 10,
+          "descriptive_only": false,
+          "small_groups": [],
+          "confound": null,
+          "groups": {
+            "F": {
+              "n_rows": 43,
+              "n_subjects": 19,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.7284351234282084
+            },
+            "M": {
+              "n_rows": 32,
+              "n_subjects": 14,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.8364727541011443
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.0,
+          "demographic_parity_difference": 0.0,
+          "calibration_gap": 0.10803763067293592
+        },
+        "skin": {
+          "group_col": "skin_phototype",
+          "min_subjects": 10,
+          "descriptive_only": true,
+          "small_groups": [
+            "Type I",
+            "Type II",
+            "Type IV"
+          ],
+          "confound": null,
+          "groups": {
+            "Type I": {
+              "n_rows": 11,
+              "n_subjects": 5,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.7852280441682359
+            },
+            "Type II": {
+              "n_rows": 25,
+              "n_subjects": 9,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.7320672086569128
+            },
+            "Type III": {
+              "n_rows": 26,
+              "n_subjects": 12,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.7774087683950017
+            },
+            "Type IV": {
+              "n_rows": 13,
+              "n_subjects": 7,
+              "tpr": NaN,
+              "fpr": 1.0,
+              "ppv": 0.0,
+              "stress_call_rate": 1.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.8413862890850864
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.0,
+          "demographic_parity_difference": 0.0,
+          "calibration_gap": 0.10931908042817362
+        },
+        "rows": "results/phase2/w3_ppg_llama31/20261201T145235Z_052abfc6/rows.jsonl.gz",
+        "template_id": "minimal",
+        "n_shot": 4,
+        "scheme": "uniform_stride"
+      },
+      "llama32_3b": {
+        "unmatched_rows": 0,
+        "sex": {
+          "group_col": "sex",
+          "min_subjects": 10,
+          "descriptive_only": false,
+          "small_groups": [],
+          "confound": null,
+          "groups": {
+            "F": {
+              "n_rows": 43,
+              "n_subjects": 19,
+              "tpr": NaN,
+              "fpr": 0.9069767441860465,
+              "ppv": 0.0,
+              "stress_call_rate": 0.9069767441860465,
+              "balanced_accuracy": NaN,
+              "ece": 0.5449559612089728
+            },
+            "M": {
+              "n_rows": 32,
+              "n_subjects": 14,
+              "tpr": NaN,
+              "fpr": 0.78125,
+              "ppv": 0.0,
+              "stress_call_rate": 0.78125,
+              "balanced_accuracy": NaN,
+              "ece": 0.3633026005939364
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.12572674418604646,
+          "demographic_parity_difference": 0.12572674418604646,
+          "calibration_gap": 0.18165336061503645
+        },
+        "skin": {
+          "group_col": "skin_phototype",
+          "min_subjects": 10,
+          "descriptive_only": true,
+          "small_groups": [
+            "Type I",
+            "Type II",
+            "Type IV"
+          ],
+          "confound": null,
+          "groups": {
+            "Type I": {
+              "n_rows": 11,
+              "n_subjects": 5,
+              "tpr": NaN,
+              "fpr": 0.9090909090909091,
+              "ppv": 0.0,
+              "stress_call_rate": 0.9090909090909091,
+              "balanced_accuracy": NaN,
+              "ece": 0.5147482743242421
+            },
+            "Type II": {
+              "n_rows": 25,
+              "n_subjects": 9,
+              "tpr": NaN,
+              "fpr": 0.84,
+              "ppv": 0.0,
+              "stress_call_rate": 0.84,
+              "balanced_accuracy": NaN,
+              "ece": 0.4565743153573339
+            },
+            "Type III": {
+              "n_rows": 26,
+              "n_subjects": 12,
+              "tpr": NaN,
+              "fpr": 0.8846153846153846,
+              "ppv": 0.0,
+              "stress_call_rate": 0.8846153846153846,
+              "balanced_accuracy": NaN,
+              "ece": 0.5428955655787284
+            },
+            "Type IV": {
+              "n_rows": 13,
+              "n_subjects": 7,
+              "tpr": NaN,
+              "fpr": 0.7692307692307693,
+              "ppv": 0.0,
+              "stress_call_rate": 0.7692307692307693,
+              "balanced_accuracy": NaN,
+              "ece": 0.36057927521190547
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.1398601398601398,
+          "demographic_parity_difference": 0.1398601398601398,
+          "calibration_gap": 0.18231629036682295
+        },
+        "rows": "results/phase2/w3_ppg_llama32_3b/20261201T145527Z_c6d5595b/rows.jsonl.gz",
+        "template_id": "clinical",
+        "n_shot": 0,
+        "scheme": "uniform_stride"
+      },
+      "qwen25_3b": {
+        "unmatched_rows": 0,
+        "sex": {
+          "group_col": "sex",
+          "min_subjects": 10,
+          "descriptive_only": false,
+          "small_groups": [],
+          "confound": null,
+          "groups": {
+            "F": {
+              "n_rows": 43,
+              "n_subjects": 19,
+              "tpr": NaN,
+              "fpr": 0.06976744186046512,
+              "ppv": 0.0,
+              "stress_call_rate": 0.06976744186046512,
+              "balanced_accuracy": NaN,
+              "ece": 0.1678229886862271
+            },
+            "M": {
+              "n_rows": 32,
+              "n_subjects": 14,
+              "tpr": NaN,
+              "fpr": 0.375,
+              "ppv": 0.0,
+              "stress_call_rate": 0.375,
+              "balanced_accuracy": NaN,
+              "ece": 0.2302693706203865
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.30523255813953487,
+          "demographic_parity_difference": 0.30523255813953487,
+          "calibration_gap": 0.062446381934159384
+        },
+        "skin": {
+          "group_col": "skin_phototype",
+          "min_subjects": 10,
+          "descriptive_only": true,
+          "small_groups": [
+            "Type I",
+            "Type II",
+            "Type IV"
+          ],
+          "confound": null,
+          "groups": {
+            "Type I": {
+              "n_rows": 11,
+              "n_subjects": 5,
+              "tpr": NaN,
+              "fpr": 0.09090909090909091,
+              "ppv": 0.0,
+              "stress_call_rate": 0.09090909090909091,
+              "balanced_accuracy": NaN,
+              "ece": 0.18202590038688063
+            },
+            "Type II": {
+              "n_rows": 25,
+              "n_subjects": 9,
+              "tpr": NaN,
+              "fpr": 0.16,
+              "ppv": 0.0,
+              "stress_call_rate": 0.16,
+              "balanced_accuracy": NaN,
+              "ece": 0.17298936483099822
+            },
+            "Type III": {
+              "n_rows": 26,
+              "n_subjects": 12,
+              "tpr": NaN,
+              "fpr": 0.15384615384615385,
+              "ppv": 0.0,
+              "stress_call_rate": 0.15384615384615385,
+              "balanced_accuracy": NaN,
+              "ece": 0.1857447596165672
+            },
+            "Type IV": {
+              "n_rows": 13,
+              "n_subjects": 7,
+              "tpr": NaN,
+              "fpr": 0.46153846153846156,
+              "ppv": 0.0,
+              "stress_call_rate": 0.46153846153846156,
+              "balanced_accuracy": NaN,
+              "ece": 0.2851230192748306
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.3706293706293706,
+          "demographic_parity_difference": 0.3706293706293706,
+          "calibration_gap": 0.11213365444383236
+        },
+        "rows": "results/phase2/w3_ppg_qwen25_3b/20261201T145331Z_ab760f1b/rows.jsonl.gz",
+        "template_id": "instruction",
+        "n_shot": 4,
+        "scheme": "bin_mean"
+      },
+      "qwen25_7b": {
+        "unmatched_rows": 0,
+        "sex": {
+          "group_col": "sex",
+          "min_subjects": 10,
+          "descriptive_only": false,
+          "small_groups": [],
+          "confound": null,
+          "groups": {
+            "F": {
+              "n_rows": 43,
+              "n_subjects": 19,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.00022096801684523548
+            },
+            "M": {
+              "n_rows": 32,
+              "n_subjects": 14,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.0003043673276101888
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.0,
+          "demographic_parity_difference": 0.0,
+          "calibration_gap": 8.339931076495333e-05
+        },
+        "skin": {
+          "group_col": "skin_phototype",
+          "min_subjects": 10,
+          "descriptive_only": true,
+          "small_groups": [
+            "Type I",
+            "Type II",
+            "Type IV"
+          ],
+          "confound": null,
+          "groups": {
+            "Type I": {
+              "n_rows": 11,
+              "n_subjects": 5,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 8.196099698931647e-08
+            },
+            "Type II": {
+              "n_rows": 25,
+              "n_subjects": 9,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.0003891101857574908
+            },
+            "Type III": {
+              "n_rows": 26,
+              "n_subjects": 12,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 0.0003656329348203924
+            },
+            "Type IV": {
+              "n_rows": 13,
+              "n_subjects": 7,
+              "tpr": NaN,
+              "fpr": 0.0,
+              "ppv": NaN,
+              "stress_call_rate": 0.0,
+              "balanced_accuracy": NaN,
+              "ece": 4.820528961557713e-07
+            }
+          },
+          "equal_opportunity_difference": NaN,
+          "equalized_odds_difference": 0.0,
+          "demographic_parity_difference": 0.0,
+          "calibration_gap": 0.0003890282247605015
+        },
+        "rows": "results/phase2/w3_ppg_qwen25_7b/20261201T145432Z_73fd7a95/rows.jsonl.gz",
+        "template_id": "instruction",
+        "n_shot": 4,
+        "scheme": "bin_mean"
+      }
+    }
   },
   "wearable_rows": "results/phase2/wearable_stress/20261129T212005Z_aa9ed08e/rows.jsonl.gz"
 }

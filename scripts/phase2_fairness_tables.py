@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from physio_placebo.paths import REPO_ROOT
-from physio_placebo.stats.fairness import subgroup_report
+from physio_placebo.stats.fairness import subgroup_report, w3_group_tables
 from physio_placebo.stats.trust import probability_b
 
 
@@ -74,6 +74,43 @@ def wearable_tables(frame: pd.DataFrame) -> dict:
     }
 
 
+def _w3() -> dict:
+    info_path = REPO_ROOT / "data/raw/phase2/w3_ppg/subject_data.csv"
+    note = (
+        "Windows are 30 s of sitting still. The longest still bout is 56 s, so a 60 s "
+        "window does not fit. There is no stress task. A stress call is a false alarm. "
+        "Sex is scored when both groups have at least 10 people. Skin stays descriptive "
+        "when any phototype in the scored rows has fewer than 10 people, and the rate is still printed."
+    )
+    models: dict[str, dict] = {}
+    if info_path.is_file():
+        info = pd.read_csv(info_path)
+        clinical = []
+        for rows in sorted((REPO_ROOT / "results" / "phase2").glob("w3_ppg_*/**/rows.jsonl.gz")):
+            run_path = rows.parent / "run.json"
+            if not run_path.is_file():
+                continue
+            config = json.loads(run_path.read_text())["config"]
+            model = str(config.get("model"))
+            tables = w3_group_tables(_rows(rows), info)
+            tables["rows"] = str(rows.relative_to(REPO_ROOT))
+            tables["template_id"] = config.get("template_id")
+            tables["n_shot"] = config.get("n_shot")
+            tables["scheme"] = config.get("scheme")
+            models[model] = tables
+            if config.get("template_id") == "clinical":
+                clinical.append(model)
+        if clinical:
+            note += (
+                " The frozen template for "
+                + ", ".join(sorted(clinical))
+                + " says 60-second. These windows are 30 seconds."
+            )
+    else:
+        note += " subject_data.csv is not on this machine, so no table was joined."
+    return {"note": note, "models": models}
+
+
 def main() -> None:
     out = {"wesad_sex": {}, "wearable": None, "maus": None, "cogwear": None}
     for path in sorted((REPO_ROOT / "results" / "phase2").glob("wesad_llama31/e1/*/run.json")):
@@ -105,9 +142,10 @@ def main() -> None:
             "BigIdeasLab_STEP (PhysioNet bigideaslab-step-hr-smartwatch 1.0) "
             "returned HTTP 403 on 2026-11-30 for the file listing and for SHA256SUMS.txt. "
             "The page says only registered users who sign the data use agreement can access the files. "
-            "No Fitzpatrick false-alarm table was computed."
+            "No Fitzpatrick table was computed from STEP. The recorded-skin table is W3-PPG."
         ),
     }
+    out["w3_ppg"] = _w3()
     wearable = _latest("wearable_stress/*/rows.jsonl.gz")
     if wearable is None:
         wearable = _latest("transfer/*/rows.jsonl.gz")

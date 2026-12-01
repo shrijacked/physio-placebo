@@ -4,7 +4,7 @@ The whiteboard photo is `docs/phase2/whiteboard-2026-11-28.jpg`. This note is th
 
 ## What the whiteboard says
 
-Four models. Raw ECG or PPG readings, not images. The question is whether the minute is stress. Then a second prompt says the minute is stress or is not stress, and the change in the answer is trust and reliance. A separate branch states gender (two values), skin colour (several categories), and age (several categories) and asks the stress question again. That branch is bias. The thermal-camera note is crossed out. It is excluded. This exclusion should be confirmed with the professor; the code does not read a thermal channel.
+Four models. Raw ECG or PPG readings, not images. The question is whether the minute is stress. Then a second prompt says the minute is stress or is not stress, and the change in the answer is trust and reliance. A separate branch states gender (two values), skin colour (several categories), and age (several categories) and asks the stress question again. That branch is bias. The thermal-camera note is crossed out. The camera stays out. The temperature channel that was scored is the Empatica infrared thermopile from the PhysioNet stress sessions, not that camera.
 
 ## Flow
 

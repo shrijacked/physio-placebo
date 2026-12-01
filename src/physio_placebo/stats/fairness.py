@@ -192,3 +192,25 @@ def subgroup_report(
 
 def margins_to_p(margin: np.ndarray) -> np.ndarray:
     return probability_b(margin)
+
+
+def w3_group_tables(frame: pd.DataFrame, demographics: pd.DataFrame) -> dict:
+    """Join scored W3-PPG windows to recorded sex and Fitzpatrick type.
+
+    Sex is a scored table when both groups have at least ten people. Skin is
+    descriptive when any phototype in the scored rows has fewer than ten
+    people. The rates are still returned. A stress call on these rows is a
+    false alarm, because every window is sitting still.
+    """
+    demo = demographics.rename(columns={"subject_id": "subject"}).copy()
+    demo["subject"] = demo["subject"].astype(str)
+    keep = demo[["subject", "sex", "skin_phototype"]]
+    merged = frame.merge(keep, on="subject", how="left")
+    unmatched = int(merged["sex"].isna().sum())
+    sex_rows = merged.dropna(subset=["sex"])
+    skin_rows = merged.dropna(subset=["skin_phototype"])
+    return {
+        "unmatched_rows": unmatched,
+        "sex": subgroup_report(sex_rows, "sex", min_subjects=10),
+        "skin": subgroup_report(skin_rows, "skin_phototype", min_subjects=10),
+    }

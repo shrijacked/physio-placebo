@@ -31,3 +31,6 @@ datasets:
   wearable_temp:
     A: non-stress
     B: stress
+  w3_ppg:
+    A: non-stress
+    B: stress

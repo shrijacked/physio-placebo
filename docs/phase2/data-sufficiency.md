@@ -68,5 +68,7 @@ file arrived.
   licence. https://ieee-dataport.org/open-access/database-cognitive-load-affect-and-stress-recognition
 - BigIdeasLab_STEP. 53 people with Fitzpatrick labels and no stress
   task. Optional. It can only speak to false stress alarms at rest.
+  The download returned HTTP 403. W3-PPG is the recorded-skin set that
+  was scored. Its counts are in `docs/phase2/generated/fairness_tables.json`.
   https://www.physionet.org/content/bigideaslab-step-hr-smartwatch/1.0/
 

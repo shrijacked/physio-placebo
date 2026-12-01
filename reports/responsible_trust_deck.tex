@@ -291,7 +291,24 @@ skin temperature \PhaseTwoWearableTempFone.
 It calls stress on most of those minutes.
 
 \vspace{2mm}
-{\small WESAD sex is 12 men and 3 women, so that table is descriptive. The 36-person sex table is descriptive because sex is the protocol version. The Fitzpatrick files returned 403. Three other models were not downloaded: the disk had 3.9 GB free and the locked weights were left in place.}
+{\small Qwen2.5-3B chest \PhaseTwoQwenSmallEcgFone, wrist \PhaseTwoQwenSmallBvpFone. Qwen2.5-7B chest \PhaseTwoQwenMidEcgFone, wrist \PhaseTwoQwenMidBvpFone. Llama-3.2-3B chest \PhaseTwoLlamaThreeTwoEcgFone, wrist \PhaseTwoLlamaThreeTwoBvpFone.}
+\end{frame}
+
+\begin{frame}{Three more models, and a recorded skin type}
+Each model uses the wrist prompt frozen on its own WESAD sweep. The examples stay the same two people.
+
+\vspace{2mm}
+{\small Wearable stress: Qwen2.5-3B macro-F1 \PhaseTwoQwenSmallWearableStressFone, call \PhaseTwoQwenSmallWearableStressCall.
+Qwen2.5-7B \PhaseTwoQwenMidWearableStressFone, call \PhaseTwoQwenMidWearableStressCall.
+Llama-3.2-3B \PhaseTwoLlamaThreeTwoWearableStressFone, call \PhaseTwoLlamaThreeTwoWearableStressCall.}
+
+\vspace{2mm}
+W3-PPG stores Fitzpatrick type. The windows are 30 seconds of sitting still, because no still bout lasts 60 seconds. A stress call is a false alarm.
+Llama 3.1 calls stress on \textbf{\PhaseTwoLlamaWthreeCall} of \PhaseTwoLlamaWthreeN\ minutes.
+The windowed set has \PhaseTwoWthreeSexFSubjects\ women and \PhaseTwoWthreeSexMSubjects\ men, so that sex table is scored.
+Qwen2.5-3B false alarms are \PhaseTwoQwenSmallWthreeSexFCall\ for women and \PhaseTwoQwenSmallWthreeSexMCall\ for men.
+Type III has \PhaseTwoWthreeSkinIIISubjects\ people. The other types are below ten, so the skin table is descriptive.
+Llama 3.1's Type III false-alarm rate is \PhaseTwoLlamaWthreeSkinIIICall.
 \end{frame}
 
 \begin{frame}{What I would leave you with}

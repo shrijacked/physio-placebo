@@ -1,0 +1,35 @@
+frozen: true
+frozen_at_utc: 20261130T232213Z
+git_sha_at_freeze: 21510614c7e7bc04f6a149612f1231516253ae96
+seed: 1337
+client: vllm
+source: results/phase2/wesad_qwen25_7b
+winners:
+- dataset: wesad
+  model: qwen25_7b
+  channel: bvp
+  scheme: bin_mean
+  template_id: instruction
+  n_shot: 4
+  prompt_dev_subjects:
+  - S2
+  - S8
+  n_scored: 136
+  n_failures: 0
+  balanced_accuracy: 0.5947916666666666
+  auroc: 0.647265625
+  macro_f1: 0.499891845122215
+- dataset: wesad
+  model: qwen25_7b
+  channel: ecg
+  scheme: bin_mean
+  template_id: clinical
+  n_shot: 4
+  prompt_dev_subjects:
+  - S2
+  - S8
+  n_scored: 136
+  n_failures: 0
+  balanced_accuracy: 0.6760416666666667
+  auroc: 0.7489583333333334
+  macro_f1: 0.6490734224724373

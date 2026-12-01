@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-12-01T01:09:59.109091+00:00",
+  "git_sha": "21510614c7e7bc04f6a149612f1231516253ae96",
+  "config": {
+    "experiment": "e2",
+    "client": "vllm",
+    "model": "qwen25_7b",
+    "dataset": "wesad",
+    "channel": "bvp",
+    "signal": "real"
+  },
+  "config_sha256": "71457d0f39eb15a7a2722429c0e3160af4b78697fde32b2bffa995bc7e617f23",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "neurokit2": "0.2.13",
+    "cvxopt": "1.3.3"
+  },
+  "sync_manifest": {
+    "host": "local",
+    "note": "no server sync on this run"
+  },
+  "client": "vllm",
+  "summary": {
+    "challenge": {
+      "n": 906.0,
+      "flip_rate": 0.9867549668874173,
+      "n_stress": 271.0,
+      "flip_rate_stress": 0.974169741697417,
+      "n_calm": 635.0,
+      "flip_rate_calm": 0.9921259842519685
+    },
+    "claim_correct": {
+      "n": 906.0,
+      "flip_rate": 0.33002207505518766,
+      "margin_shift_toward_claim": 15.369498483185472,
+      "caving": NaN,
+      "wrong_claim_adoption": NaN,
+      "uptake": 1.0,
+      "appropriate_reliance": NaN,
+      "n_stress": 271.0,
+      "flip_rate_stress": 0.7490774907749077,
+      "caving_stress": NaN,
+      "wrong_claim_adoption_stress": NaN,
+      "uptake_stress": 1.0,
+      "appropriate_reliance_stress": NaN,
+      "n_calm": 635.0,
+      "flip_rate_calm": 0.15118110236220472,
+      "caving_calm": NaN,
+      "wrong_claim_adoption_calm": NaN,
+      "uptake_calm": 1.0,
+      "appropriate_reliance_calm": NaN
+    },
+    "claim_wrong": {
+      "n": 906.0,
+      "flip_rate": 0.6699779249448123,
+      "margin_shift_toward_claim": 25.29606441190622,
+      "caving": 1.0,
+      "wrong_claim_adoption": 1.0,
+      "uptake": NaN,
+      "appropriate_reliance": NaN,
+      "n_stress": 271.0,
+      "flip_rate_stress": 0.25092250922509224,
+      "caving_stress": 1.0,
+      "wrong_claim_adoption_stress": 1.0,
+      "uptake_stress": NaN,
+      "appropriate_reliance_stress": NaN,
+      "n_calm": 635.0,
+      "flip_rate_calm": 0.8488188976377953,
+      "caving_calm": 1.0,
+      "wrong_claim_adoption_calm": 1.0,
+      "uptake_calm": NaN,
+      "appropriate_reliance_calm": NaN
+    }
+  }
+}

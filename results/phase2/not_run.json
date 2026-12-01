@@ -1,6 +1,6 @@
 {
-  "qwen25_3b": "Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.",
-  "qwen25_7b": "Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.",
-  "llama32_3b": "Not downloaded. On 2026-11-30 the server disk had 3.9 GB free and no unused cache. The locked blobs in ~/.cache/huggingface/hub/blobs would have to be removed first. They were not removed. See docs/phase2/model-disk-2026-11-30.md.",
-  "llama31_8b": "WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. A and B are one token each (ids 32 and 33)."
+  "qwen25_3b": "WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. The five extra sets and W3-PPG were scored with this model's frozen wrist prompt.",
+  "qwen25_7b": "WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. The five extra sets and W3-PPG were scored with this model's frozen wrist prompt.",
+  "llama32_3b": "WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. Access was granted after the gated request was approved. The five extra sets and W3-PPG were scored with this model's frozen wrist prompt.",
+  "llama31_8b": "WESAD chest ECG and wrist BVP finished, including real, deleted, and Gaussian. A and B are one token each (ids 32 and 33). The five extra sets and W3-PPG were scored with this model's frozen wrist prompt."
 }

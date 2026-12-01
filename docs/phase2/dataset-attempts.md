@@ -28,6 +28,21 @@
 - BigIdeasLab_STEP. `https://physionet.org/content/bigideaslab-step-hr-smartwatch/1.0/`
   says only registered users who sign the data use agreement can access the
   files. A request for the file listing and for `SHA256SUMS.txt` returned
-  HTTP 403 on 2026-11-30. No Fitzpatrick table.
+  HTTP 403 on 2026-11-30. No Fitzpatrick table from STEP.
 - Infrared thermopile. `TEMP.csv` from the same PhysioNet stress sessions.
   See `docs/phase2/thermal-search-2026-11-30.md`.
+
+## 2026-12-01
+
+Qwen2.5-3B, Qwen2.5-7B, and Llama-3.2-3B scored the five sets above with
+each model's own frozen WESAD wrist prompt. Exemplars stayed S2 and S8.
+The rates are in `results/phase2/rai_card/20261201T145733Z/card.md`.
+
+W3-PPG, Zenodo record 24496086, CC BY-NC 4.0, is the recorded-skin set.
+`subject_data.csv` has sex and Fitzpatrick type for 48 adults. Sitting still
+is the only rest, and the longest still bout is 56 s, so the windows are 30 s.
+There is no stress task. A stress call is a false alarm. The joined counts
+and false-alarm rates are in `docs/phase2/generated/fairness_tables.json`.
+Sex is scored. Skin is descriptive, because only Type III has at least ten
+people in the windowed set. Llama-3.2-3B's frozen template says 60-second.
+These windows are 30 seconds.
